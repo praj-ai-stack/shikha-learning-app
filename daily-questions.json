@@ -1,0 +1,83 @@
+{
+  "date": "2026-04-14",
+  "questions": [
+    {
+      "q": "How many legs does a dog have?",
+      "a": "4",
+      "hints": [
+        "Count: front two, back two!",
+        "Dogs have 4 legs!"
+      ],
+      "topic": "animals"
+    },
+    {
+      "q": "4 × 1 = ?",
+      "a": 4,
+      "type": "multiplication",
+      "topic": "math"
+    },
+    {
+      "q": "7 - 4 = ?",
+      "a": 3,
+      "type": "subtraction",
+      "topic": "math"
+    },
+    {
+      "q": "3 + 6 = ?",
+      "a": 9,
+      "type": "addition",
+      "topic": "math"
+    },
+    {
+      "q": "What letter does 'Goat' start with?",
+      "a": "G",
+      "hints": [
+        "Farm animal!",
+        "G for Goat!"
+      ],
+      "topic": "reading"
+    },
+    {
+      "q": "What is one state of water?",
+      "a": "ice",
+      "hints": [
+        "Cold and solid!",
+        "Solid water is ice!"
+      ],
+      "topic": "science"
+    },
+    {
+      "q": "What do astronauts wear on their heads?",
+      "a": "helmet",
+      "hints": [
+        "To breathe in space!",
+        "Space helmet!"
+      ],
+      "topic": "space"
+    },
+    {
+      "q": "What is the biggest continent?",
+      "a": "asia",
+      "hints": [
+        "Largest land!",
+        "Asia!"
+      ],
+      "topic": "geography"
+    },
+    {
+      "q": "5 + 2 = ?",
+      "a": 7,
+      "type": "addition",
+      "topic": "math"
+    },
+    {
+      "q": "What bird lays eggs?",
+      "a": "hen",
+      "hints": [
+        "It clucks!",
+        "Farm birds lay eggs!"
+      ],
+      "topic": "birds"
+    }
+  ]
+}

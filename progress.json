@@ -1,0 +1,17 @@
+{
+  "childName": "Shikha",
+  "currentLevel": 1,
+  "totalStars": 0,
+  "dailyStreak": 0,
+  "lastPlayDate": null,
+  "history": [],
+  "topicStats": {
+    "math": { "correct": 0, "total": 0 },
+    "animals": { "correct": 0, "total": 0 },
+    "birds": { "correct": 0, "total": 0 },
+    "space": { "correct": 0, "total": 0 },
+    "science": { "correct": 0, "total": 0 },
+    "reading": { "correct": 0, "total": 0 },
+    "geography": { "correct": 0, "total": 0 }
+  }
+}
