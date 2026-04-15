@@ -5,13 +5,47 @@
   "dailyStreak": 0,
   "lastPlayDate": null,
   "history": [],
+  "settings": {
+    "difficulty": "medium",
+    "questionCount": 10,
+    "selectedTopics": [
+      "math",
+      "animals",
+      "birds",
+      "space",
+      "science",
+      "reading",
+      "geography"
+    ]
+  },
   "topicStats": {
-    "math": { "correct": 0, "total": 0 },
-    "animals": { "correct": 0, "total": 0 },
-    "birds": { "correct": 0, "total": 0 },
-    "space": { "correct": 0, "total": 0 },
-    "science": { "correct": 0, "total": 0 },
-    "reading": { "correct": 0, "total": 0 },
-    "geography": { "correct": 0, "total": 0 }
+    "math": {
+      "correct": 0,
+      "total": 0
+    },
+    "animals": {
+      "correct": 0,
+      "total": 0
+    },
+    "birds": {
+      "correct": 0,
+      "total": 0
+    },
+    "space": {
+      "correct": 0,
+      "total": 0
+    },
+    "science": {
+      "correct": 0,
+      "total": 0
+    },
+    "reading": {
+      "correct": 0,
+      "total": 0
+    },
+    "geography": {
+      "correct": 0,
+      "total": 0
+    }
   }
 }

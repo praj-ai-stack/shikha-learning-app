@@ -5,33 +5,76 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Shikha's Learning Buddy 🌟</title>
   <style>
+    :root {
+      --primary-color: #667eea;
+      --secondary-color: #764ba2;
+      --accent-color: #f5576c;
+      --text-color: #333;
+      --text-light: #888;
+      --bg-color: #fff;
+      --bg-secondary: #f9f9f9;
+      --border-color: #eee;
+      --shadow-color: rgba(0,0,0,0.3);
+    }
+    
+    [data-theme="dark"] {
+      --primary-color: #9fa8ff;
+      --secondary-color: #9d8fbf;
+      --accent-color: #ff7a8f;
+      --text-color: #e0e0e0;
+      --text-light: #b0b0b0;
+      --bg-color: #1a1a2e;
+      --bg-secondary: #16213e;
+      --border-color: #444;
+      --shadow-color: rgba(0,0,0,0.6);
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     
     body {
       font-family: 'Comic Sans MS', 'Chalkboard', 'Segoe UI', sans-serif;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
       min-height: 100vh;
       padding: 20px;
+      color: var(--text-color);
+      transition: background 0.3s ease, color 0.3s ease;
     }
     
     .container { max-width: 600px; margin: 0 auto; }
     
     .card {
-      background: white;
+      background: var(--bg-color);
       border-radius: 24px;
       padding: 30px;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      box-shadow: 0 20px 60px var(--shadow-color);
       margin-bottom: 20px;
+      color: var(--text-color);
     }
     
-    .header { text-align: center; margin-bottom: 20px; }
-    .header h1 { color: #667eea; font-size: 28px; margin-bottom: 5px; }
-    .header .subtitle { color: #888; font-size: 14px; }
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+      position: relative;
+    }
+    
+    .theme-toggle {
+      position: absolute;
+      right: 0;
+      top: 0;
+      background: none;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      padding: 10px;
+    }
+    
+    .header h1 { color: var(--primary-color); font-size: 28px; margin-bottom: 5px; }
+    .header .subtitle { color: var(--text-light); font-size: 14px; }
     
     .stats-bar {
       display: flex;
       justify-content: space-around;
-      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      background: linear-gradient(135deg, var(--accent-color) 0%, var(--secondary-color) 100%);
       border-radius: 16px;
       padding: 15px;
       margin-bottom: 20px;
@@ -48,26 +91,26 @@
       justify-content: space-between;
       margin-bottom: 8px;
       font-size: 14px;
-      color: #666;
+      color: var(--text-light);
     }
     
     .progress-bar {
       height: 12px;
-      background: #eee;
+      background: var(--border-color);
       border-radius: 6px;
       overflow: hidden;
     }
     
     .progress-fill {
       height: 100%;
-      background: linear-gradient(90deg, #667eea, #764ba2);
+      background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
       border-radius: 6px;
       transition: width 0.5s ease;
     }
     
     .level-badge {
       display: inline-block;
-      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      background: linear-gradient(135deg, var(--accent-color) 0%, var(--secondary-color) 100%);
       color: white;
       padding: 8px 20px;
       border-radius: 50px;
@@ -76,7 +119,7 @@
     }
     
     .question-card { text-align: center; padding: 20px; }
-    .question-number { color: #999; font-size: 14px; margin-bottom: 10px; }
+    .question-number { color: var(--text-light); font-size: 14px; margin-bottom: 10px; }
     
     .topic-badge {
       display: inline-block;
@@ -86,17 +129,9 @@
       margin-bottom: 15px;
     }
     
-    .topic-math { background: #e3f2fd; color: #1976d2; }
-    .topic-animals { background: #fff3e0; color: #f57c00; }
-    .topic-birds { background: #e8f5e9; color: #388e3c; }
-    .topic-space { background: #f3e5f5; color: #7b1fa2; }
-    .topic-science { background: #fce4ec; color: #c2185b; }
-    .topic-reading { background: #fff8e1; color: #f9a825; }
-    .topic-geography { background: #e0f2f1; color: #00796b; }
-    
     .question-text {
       font-size: 24px;
-      color: #333;
+      color: var(--text-color);
       margin-bottom: 30px;
       line-height: 1.4;
     }
@@ -115,13 +150,14 @@
       border-radius: 16px;
       cursor: pointer;
       transition: all 0.2s;
-      background: #f5f5f5;
-      color: #333;
+      background: var(--bg-secondary);
+      color: var(--text-color);
+      border: 2px solid var(--border-color);
     }
     
     .answer-btn:hover {
       transform: scale(1.05);
-      box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+      box-shadow: 0 5px 20px var(--shadow-color);
     }
     
     .answer-btn.correct {
@@ -201,6 +237,50 @@
     .topic-stat.needs-help { border: 2px solid #f44336; }
     .topic-stat.needs-help .topic-stat-value { color: #f44336; }
     
+    .weekly-chart {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      height: 120px;
+      gap: 5px;
+      margin-top: 10px;
+    }
+    
+    .day-bar {
+      flex: 1;
+      background: linear-gradient(180deg, #4caf50, #81c784);
+      border-radius: 6px 6px 0 0;
+      position: relative;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      min-height: 5px;
+    }
+    
+    .day-bar:hover {
+      opacity: 0.8;
+      transform: scaleY(1.05);
+    }
+    
+    .day-label {
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 11px;
+      color: var(--text-light);
+    }
+    
+    .day-value {
+      position: absolute;
+      top: -25px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 12px;
+      font-weight: bold;
+      color: var(--text-color);
+      white-space: nowrap;
+    }
+    
     .struggling-notice {
       background: #ffebee;
       color: #c62828;
@@ -240,9 +320,96 @@
       margin: 20px 0;
     }
     
+    .settings-panel {
+      text-align: center;
+      padding: 20px;
+    }
+    
+    .settings-panel h2 {
+      color: #667eea;
+      margin-bottom: 10px;
+    }
+    
+    .settings-panel p {
+      color: #666;
+      margin-bottom: 30px;
+    }
+    
+    .setting-group {
+      margin-bottom: 25px;
+      text-align: left;
+    }
+    
+    .setting-group label {
+      display: block;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 8px;
+    }
+    
+    .setting-group select {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 16px;
+      background: white;
+    }
+    
+    .setting-group input[type="range"] {
+      width: 100%;
+      margin: 10px 0;
+    }
+    
+    #question-count-display {
+      font-weight: bold;
+      color: #667eea;
+    }
+    
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    
+    .topic-checkbox {
+      display: flex;
+      align-items: center;
+      padding: 10px;
+      background: #f8f9fa;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    
+    .topic-checkbox:hover {
+      background: #e9ecef;
+    }
+    
+    .topic-checkbox input {
+      margin-right: 8px;
+    }
+    
+    .start-quiz-btn {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 50px;
+      font-size: 18px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+    
+    .start-quiz-btn:hover {
+      transform: scale(1.05);
+    }
+    
     @media (max-width: 400px) {
       .answers-grid { grid-template-columns: 1fr; }
       .question-text { font-size: 20px; }
+      .topics-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -250,6 +417,7 @@
   <div class="container">
     <div class="card">
       <div class="header">
+        <button class="theme-toggle" id="theme-toggle" title="Toggle dark mode">🌙</button>
         <h1>🌟 Shikha's Learning Buddy</h1>
         <div class="subtitle">Let's have fun learning!</div>
       </div>
@@ -290,7 +458,62 @@
         <button class="hint-btn" onclick="location.reload()">🔄 Reload Page</button>
       </div>
       
-      <div id="quiz-section">
+      <div id="settings-panel" class="settings-panel">
+        <h2>🎛️ Parent Settings</h2>
+        <p>Customize Shikha's quiz before starting!</p>
+        
+        <div class="setting-group">
+          <label for="difficulty-select">Difficulty Level:</label>
+          <select id="difficulty-select">
+            <option value="easy">Easy - Basic facts and simple questions</option>
+            <option value="medium">Medium - Carry-over math and harder words</option>
+            <option value="hard">Hard - Large numbers, division, and complex topics</option>
+          </select>
+        </div>
+        
+        <div class="setting-group">
+          <label for="question-count">Number of Questions:</label>
+          <input type="range" id="question-count" min="5" max="15" value="10" step="1">
+          <span id="question-count-display">10</span>
+        </div>
+        
+        <div class="setting-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="timed-mode" value="timedMode"> ⏱️ Timed Mode (30 sec per Q)
+          </label>
+        </div>
+        
+        <div class="setting-group">
+          <label>Topics to Include:</label>
+          <div class="topics-grid">
+            <label class="topic-checkbox">
+              <input type="checkbox" value="math" checked> 🔢 Math
+            </label>
+            <label class="topic-checkbox">
+              <input type="checkbox" value="animals" checked> 🐾 Animals
+            </label>
+            <label class="topic-checkbox">
+              <input type="checkbox" value="birds" checked> 🐦 Birds
+            </label>
+            <label class="topic-checkbox">
+              <input type="checkbox" value="space" checked> 🚀 Space
+            </label>
+            <label class="topic-checkbox">
+              <input type="checkbox" value="science" checked> 🔬 Science
+            </label>
+            <label class="topic-checkbox">
+              <input type="checkbox" value="reading" checked> 📚 Reading
+            </label>
+            <label class="topic-checkbox">
+              <input type="checkbox" value="geography" checked> 🌍 Geography
+            </label>
+          </div>
+        </div>
+        
+        <button id="start-quiz-btn" class="start-quiz-btn">🚀 Start Quiz!</button>
+      </div>
+      
+      <div id="quiz-section" style="display: none;">
         <div class="question-card">
           <div class="question-number" id="question-number">Question 1 of 10</div>
           <div class="topic-badge" id="topic-badge">🔢 Math</div>
@@ -315,6 +538,10 @@
     
     <div class="card parent-section">
       <h3>📊 Parent Summary</h3>
+      <div class="progress-trends" id="progress-trends" style="display: none; margin-bottom: 20px;">
+        <h4 style="margin-bottom: 10px;">📈 Weekly Performance</h4>
+        <div class="weekly-chart" id="weekly-chart"></div>
+      </div>
       <div class="topic-stats" id="topic-stats"></div>
       <div class="struggling-notice" id="struggling-notice" style="display: none;"></div>
     </div>
@@ -328,124 +555,10 @@
     let progress = {};
     let hintsUsed = 0;
     let attempts = 0;
+    let QUESTION_BANK = {}; // Will be loaded from server
     
-    // ============ QUESTION BANK (EMBEDDED) ============
-    const QUESTION_BANK = {
-      math: {
-        addition: [
-          { q: "2 + 3 = ?", a: 5 }, { q: "1 + 4 = ?", a: 5 }, { q: "3 + 2 = ?", a: 5 },
-          { q: "4 + 1 = ?", a: 5 }, { q: "2 + 5 = ?", a: 7 }, { q: "5 + 2 = ?", a: 7 },
-          { q: "1 + 6 = ?", a: 7 }, { q: "6 + 1 = ?", a: 7 }, { q: "3 + 4 = ?", a: 7 },
-          { q: "4 + 3 = ?", a: 7 }, { q: "2 + 6 = ?", a: 8 }, { q: "6 + 2 = ?", a: 8 },
-          { q: "3 + 5 = ?", a: 8 }, { q: "5 + 3 = ?", a: 8 }, { q: "1 + 7 = ?", a: 8 },
-          { q: "7 + 1 = ?", a: 8 }, { q: "4 + 4 = ?", a: 8 }, { q: "2 + 7 = ?", a: 9 },
-          { q: "7 + 2 = ?", a: 9 }, { q: "3 + 6 = ?", a: 9 }, { q: "6 + 3 = ?", a: 9 },
-          { q: "1 + 8 = ?", a: 9 }, { q: "8 + 1 = ?", a: 9 }, { q: "4 + 5 = ?", a: 9 },
-          { q: "5 + 4 = ?", a: 9 }, { q: "3 + 7 = ?", a: 10 }, { q: "7 + 3 = ?", a: 10 },
-          { q: "2 + 8 = ?", a: 10 }, { q: "8 + 2 = ?", a: 10 }, { q: "4 + 6 = ?", a: 10 },
-          { q: "6 + 4 = ?", a: 10 }, { q: "5 + 5 = ?", a: 10 }, { q: "1 + 9 = ?", a: 10 },
-          { q: "9 + 1 = ?", a: 10 }
-        ],
-        subtraction: [
-          { q: "5 - 2 = ?", a: 3 }, { q: "5 - 3 = ?", a: 2 }, { q: "6 - 1 = ?", a: 5 },
-          { q: "6 - 5 = ?", a: 1 }, { q: "7 - 1 = ?", a: 6 }, { q: "7 - 6 = ?", a: 1 },
-          { q: "7 - 2 = ?", a: 5 }, { q: "7 - 5 = ?", a: 2 }, { q: "7 - 3 = ?", a: 4 },
-          { q: "7 - 4 = ?", a: 3 }, { q: "8 - 1 = ?", a: 7 }, { q: "8 - 7 = ?", a: 1 },
-          { q: "8 - 2 = ?", a: 6 }, { q: "8 - 6 = ?", a: 2 }, { q: "8 - 3 = ?", a: 5 },
-          { q: "8 - 5 = ?", a: 3 }, { q: "8 - 4 = ?", a: 4 }, { q: "9 - 1 = ?", a: 8 },
-          { q: "9 - 8 = ?", a: 1 }, { q: "9 - 2 = ?", a: 7 }, { q: "9 - 7 = ?", a: 2 },
-          { q: "9 - 3 = ?", a: 6 }, { q: "9 - 6 = ?", a: 3 }, { q: "9 - 4 = ?", a: 5 },
-          { q: "9 - 5 = ?", a: 4 }, { q: "10 - 1 = ?", a: 9 }, { q: "10 - 9 = ?", a: 1 },
-          { q: "10 - 2 = ?", a: 8 }, { q: "10 - 8 = ?", a: 2 }, { q: "10 - 3 = ?", a: 7 },
-          { q: "10 - 7 = ?", a: 3 }, { q: "10 - 4 = ?", a: 6 }, { q: "10 - 6 = ?", a: 4 },
-          { q: "10 - 5 = ?", a: 5 }
-        ],
-        multiplication: [
-          { q: "2 × 1 = ?", a: 2 }, { q: "2 × 2 = ?", a: 4 }, { q: "2 × 3 = ?", a: 6 },
-          { q: "3 × 2 = ?", a: 6 }, { q: "2 × 4 = ?", a: 8 }, { q: "4 × 2 = ?", a: 8 },
-          { q: "2 × 5 = ?", a: 10 }, { q: "5 × 2 = ?", a: 10 }, { q: "3 × 3 = ?", a: 9 },
-          { q: "3 × 1 = ?", a: 3 }, { q: "1 × 3 = ?", a: 3 }, { q: "4 × 1 = ?", a: 4 },
-          { q: "1 × 4 = ?", a: 4 }, { q: "5 × 1 = ?", a: 5 }, { q: "1 × 5 = ?", a: 5 }
-        ]
-      },
-      animals: [
-        { q: "What sound does a dog make?", a: "woof", hints: ["It says woof woof!", "Dogs say woof!"] },
-        { q: "What do cows give us?", a: "milk", hints: ["White drink from a farm animal", "Cows give us milk!"] },
-        { q: "Where does a fish live?", a: "water", hints: ["Something wet!", "Fish swim in water!"] },
-        { q: "What is a baby cat called?", a: "kitten", hints: ["It starts with K!", "A baby cat is a kitten!"] },
-        { q: "How many legs does a spider have?", a: "8", hints: ["Count them: 1, 2, 3... 8!", "Spiders have 8 legs!"] },
-        { q: "What animal says 'meow'?", a: "cat", hints: ["It's soft and furry!", "Cats say meow!"] },
-        { q: "What do rabbits love to eat?", a: "carrot", hints: ["Orange and crunchy!", "Bugs Bunny loves carrots!"] },
-        { q: "Where do penguins live?", a: "cold places", hints: ["Very cold, icy places", "Antarctica!"] },
-        { q: "What animal has a long trunk?", a: "elephant", hints: ["It's the biggest land animal!", "Elephants have trunks!"] },
-        { q: "What do butterflies come from?", a: "caterpillar", hints: ["They wiggle and crawl first!", "Caterpillars become butterflies!"] },
-        { q: "How many legs does a dog have?", a: "4", hints: ["Count: front two, back two!", "Dogs have 4 legs!"] },
-        { q: "What animal builds dams?", a: "beaver", hints: ["They love trees!", "Beavers build dams!"] },
-        { q: "What is a baby cow called?", a: "calf", hints: ["It starts with C!", "A baby cow is a calf!"] },
-        { q: "Where does a turtle hide?", a: "shell", hints: ["It carries its home!", "Turtles go inside their shell!"] },
-        { q: "What animal hops?", a: "frog", hints: ["They sit on lily pads!", "Frogs hop and jump!"] }
-      ],
-      birds: [
-        { q: "What bird says 'tweet tweet'?", a: "sparrow", hints: ["Small brown bird", "A little singing bird!"] },
-        { q: "What bird is black and white?", a: "penguin", hints: ["It cannot fly!", "Lives in cold places!"] },
-        { q: "What bird lays eggs?", a: "hen", hints: ["It clucks!", "Farm birds lay eggs!"] },
-        { q: "What bird has a long neck?", a: "flamingo", hints: ["Stands on one leg!", "Pink bird!"] },
-        { q: "What bird says 'caw caw'?", a: "crow", hints: ["Black bird", "Loud black bird!"] },
-        { q: "What bird can fly high?", a: "eagle", hints: ["King of birds!", "Eagles soar!"] },
-        { q: "What bird says 'quack quack'?", a: "duck", hints: ["Near ponds!", "Ducks say quack!"] },
-        { q: "What bird is yellow?", a: "canary", hints: ["Small yellow singer!", "Like a little sun!"] },
-        { q: "What bird has colorful feathers?", a: "parrot", hints: ["Very colorful!", "Copies sounds!"] },
-        { q: "What bird hunts at night?", a: "owl", hints: ["It says 'hoo hoo'!", "Owl is awake at night!"] }
-      ],
-      space: [
-        { q: "What do we see at night that twinkles?", a: "star", hints: ["There are billions!", "Stars twinkle!"] },
-        { q: "What is the name of our planet?", a: "earth", hints: ["We live on it!", "Third from the Sun!"] },
-        { q: "What shape is the Moon?", a: "circle", hints: ["Round like a ball!", "Sometimes it's round!"] },
-        { q: "What do astronauts wear on their heads?", a: "helmet", hints: ["To breathe in space!", "Space helmet!"] },
-        { q: "What do we see during the day?", a: "sun", hints: ["Gives us light!", "Bright and warm!"] },
-        { q: "How many legs does an astronaut have?", a: "2", hints: ["Same as us!", "People have 2 legs!"] },
-        { q: "What do rockets fly in?", a: "space", hints: ["Big and dark!", "Stars are in space!"] },
-        { q: "What is the Sun?", a: "star", hints: ["Big ball of fire!", "A star!"] },
-        { q: "What do we call someone who goes to space?", a: "astronaut", hints: ["Like Neil Armstrong!", "Space explorer!"] },
-        { q: "What do planets go around?", a: "sun", hints: ["Hot and bright!", "Center of solar system!"] }
-      ],
-      science: [
-        { q: "What do plants need to grow?", a: "water", hints: ["Give plants this daily!", "Water helps plants grow!"] },
-        { q: "What is it when it's cloudy and rainy?", a: "cloudy", hints: ["Grey sky!", "Sometimes it's cloudy!"] },
-        { q: "What do we need to see?", a: "eyes", hints: ["Two of them!", "We see with eyes!"] },
-        { q: "What is one state of water?", a: "ice", hints: ["Cold and solid!", "Solid water is ice!"] },
-        { q: "What planet do we live on?", a: "earth", hints: ["Blue and green!", "Our home!"] },
-        { q: "What makes a rainbow?", a: "rain", hints: ["Colors after rain!", "Rainbow comes after rain!"] },
-        { q: "What do bees make from flowers?", a: "honey", hints: ["Sweet and yellow!", "Bees make honey!"] },
-        { q: "What are parts of a plant?", a: "roots", hints: ["Under the ground!", "Roots, stem, leaves!"] },
-        { q: "What do we use to hear?", a: "ears", hints: ["Two of them!", "We hear with ears!"] },
-        { q: "What is the weather when sun shines bright?", a: "sunny", hints: ["Hot and bright!", "Clear sunny day!"] }
-      ],
-      reading: [
-        { q: "What letter does 'Apple' start with?", a: "A", hints: ["It's the first letter!", "A for Apple!"] },
-        { q: "What letter does 'Ball' start with?", a: "B", hints: ["It's the first letter!", "B for Ball!"] },
-        { q: "How many letters are in 'cat'?", a: "3", hints: ["Count: c-a-t!", "Three letters!"] },
-        { q: "What letter does 'Dog' start with?", a: "D", hints: ["It's the first letter!", "D for Dog!"] },
-        { q: "What letter does 'Elephant' start with?", a: "E", hints: ["Long word!", "E for Elephant!"] },
-        { q: "What is the opposite of 'big'?", a: "small", hints: ["Little, tiny!", "Small is the opposite!"] },
-        { q: "What letter does 'Fish' start with?", a: "F", hints: ["Swims in water!", "F for Fish!"] },
-        { q: "What letter does 'Goat' start with?", a: "G", hints: ["Farm animal!", "G for Goat!"] },
-        { q: "What is the opposite of 'up'?", a: "down", hints: ["The other way!", "Down is the opposite!"] },
-        { q: "How many letters in 'sun'?", a: "3", hints: ["Count: s-u-n!", "Three letters!"] }
-      ],
-      geography: [
-        { q: "What do we call the water around land?", a: "ocean", hints: ["Very big water!", "The ocean!"] },
-        { q: "What is the name of our country?", a: "india", hints: ["Where we live!", "India!"] },
-        { q: "What do trees grow from?", a: "seeds", hints: ["Under the ground!", "Seeds grow into trees!"] },
-        { q: "What do we call the place with sand and water?", a: "beach", hints: ["Where waves crash!", "Fun at the beach!"] },
-        { q: "What is the biggest ocean?", a: "pacific", hints: ["Very very big!", "Pacific Ocean!"] },
-        { q: "What do we breathe?", a: "air", hints: ["We can't see it!", "Air all around us!"] },
-        { q: "What continent has penguins?", a: "antarctica", hints: ["Very cold!", "Antarctica!"] },
-        { q: "What is a river of melted ice?", a: "stream", hints: ["Small flowing water!", "A stream!"] },
-        { q: "What do we call a forest full of trees?", a: "jungle", hints: ["Wild animals live here!", "Dense forest!"] },
-        { q: "What is the biggest continent?", a: "asia", hints: ["Largest land!", "Asia!"] }
-      ]
-    };
+    // ============ QUESTION BANK (LOADED FROM SERVER) ============
+    // Questions are now loaded from questions.json via server
     
     // ============ UTILITIES ============
     function shuffle(array) {
@@ -471,37 +584,127 @@
     }
     
     // ============ QUESTION GENERATION ============
-    function generateDailyQuestions() {
-      const mathQ = [];
-      const additions = shuffle(QUESTION_BANK.math.addition.filter(q => q.a <= 10)).slice(0, 2);
-      mathQ.push(...additions.map(q => ({ ...q, type: 'addition', topic: 'math' })));
+    function getTopicQuestionPool(topic, difficulty) {
+      const pool = QUESTION_BANK[topic] || [];
+      const len = pool.length;
+      if (!len) return [];
+      if (difficulty === 'easy') return pool.slice(0, Math.max(1, Math.ceil(len * 0.6)));
+      if (difficulty === 'medium') return pool.slice(Math.max(1, Math.floor(len * 0.4)), Math.max(1, Math.floor(len * 0.8)));
+      return pool.slice(Math.max(1, Math.floor(len * 0.7)));
+    }
+
+    function getMathQuestionPool(type, difficulty) {
+      const pool = QUESTION_BANK.math[type] || [];
+      if (difficulty === 'easy') {
+        return pool.filter(q => q.a <= 10 && !q.q.includes('÷'));
+      }
+      if (difficulty === 'medium') {
+        // For medium, include questions with slightly higher numbers or more complex operations
+        if (type === 'multiplication') {
+          return pool.filter(q => q.a >= 6); // Include multiplication tables up to 5×2=10, 2×5=10, etc.
+        }
+        if (type === 'addition' || type === 'subtraction') {
+          return pool.filter(q => q.a >= 7); // Include sums/differences from 7 and up
+        }
+        return pool; // For other types, include all
+      }
+      return pool.filter(q => q.q.includes('÷') || q.a > 20 || q.q.includes('10'));
+    }
+
+    function generateDailyQuestions(settings = currentSettings) {
+      const { difficulty = 'easy', selectedTopics = ['math', 'animals', 'birds', 'space', 'science', 'reading', 'geography'], questionCount = 10 } = settings;
+      const topics = selectedTopics.length ? selectedTopics : ['math', 'animals', 'birds', 'space', 'science', 'reading', 'geography'];
+      const questions = [];
+      const mathTopics = ['addition', 'subtraction', 'multiplication'];
+      const mathCount = topics.includes('math') ? Math.max(1, Math.floor(questionCount * 0.4)) : 0;
+      const otherCount = questionCount - mathCount;
+      const perTopic = topics.filter(t => t !== 'math').length ? Math.max(1, Math.floor(otherCount / topics.filter(t => t !== 'math').length)) : 0;
+
+      if (topics.includes('math')) {
+        const mathPerType = Math.max(1, Math.floor(mathCount / mathTopics.length));
+        for (const type of mathTopics) {
+          const pool = getMathQuestionPool(type, difficulty);
+          const selected = shuffle(pool).slice(0, mathPerType);
+          questions.push(...selected.map(q => ({ ...q, topic: 'math', type })));
+        }
+        if (difficulty === 'hard' && QUESTION_BANK.math.division) {
+          questions.push(...shuffle(getMathQuestionPool('division', difficulty)).slice(0, 1).map(q => ({ ...q, topic: 'math', type: 'division' })));
+        }
+      }
+
+      for (const topic of topics) {
+        if (topic === 'math') continue;
+        if (!QUESTION_BANK[topic]) continue;
+        const pool = getTopicQuestionPool(topic, difficulty);
+        const selected = shuffle(pool).slice(0, perTopic).map(q => ({ ...q, topic }));
+        questions.push(...selected);
+      }
+
+      const needed = questionCount - questions.length;
+      if (needed > 0) {
+        const extraPool = [];
+        for (const topic of topics) {
+          if (topic === 'math') {
+            ['addition', 'subtraction', 'multiplication', 'division'].forEach(type => {
+              const typePool = getMathQuestionPool(type, difficulty);
+              if (typePool.length > 0) {
+                extraPool.push(...typePool.map(q => ({ ...q, topic: 'math', type })));
+              }
+            });
+          } else if (QUESTION_BANK[topic]) {
+            const topicPool = getTopicQuestionPool(topic, difficulty);
+            if (topicPool.length > 0) {
+              extraPool.push(...topicPool.map(q => ({ ...q, topic })));
+            }
+          }
+        }
+        const used = new Set(questions.map(q => `${q.topic}::${q.q}`));
+        const extraSelected = shuffle(extraPool).filter(q => !used.has(`${q.topic}::${q.q}`)).slice(0, needed);
+        questions.push(...extraSelected);
+      }
+
+      console.log(`Generated ${questions.length} questions for ${difficulty} difficulty with topics: ${topics.join(', ')}`);
       
-      const subtractions = shuffle(QUESTION_BANK.math.subtraction.filter(q => q.a <= 10 && q.a >= 1)).slice(0, 1);
-      mathQ.push(...subtractions.map(q => ({ ...q, type: 'subtraction', topic: 'math' })));
+      // Validate questions
+      const validQuestions = questions.filter(q => q.q && q.a !== undefined && q.topic);
+      if (validQuestions.length !== questions.length) {
+        console.warn(`Filtered out ${questions.length - validQuestions.length} invalid questions`);
+      }
       
-      const multiplications = shuffle(QUESTION_BANK.math.multiplication.filter(q => q.a <= 10)).slice(0, 1);
-      mathQ.push(...multiplications.map(q => ({ ...q, type: 'multiplication', topic: 'math' })));
-      
-      const animals = shuffle(QUESTION_BANK.animals).slice(0, 1).map(q => ({ ...q, topic: 'animals' }));
-      const birds = shuffle(QUESTION_BANK.birds).slice(0, 1).map(q => ({ ...q, topic: 'birds' }));
-      const space = shuffle(QUESTION_BANK.space).slice(0, 1).map(q => ({ ...q, topic: 'space' }));
-      const science = shuffle(QUESTION_BANK.science).slice(0, 1).map(q => ({ ...q, topic: 'science' }));
-      const reading = shuffle(QUESTION_BANK.reading).slice(0, 1).map(q => ({ ...q, topic: 'reading' }));
-      const geography = shuffle(QUESTION_BANK.geography).slice(0, 1).map(q => ({ ...q, topic: 'geography' }));
-      
-      const allQuestions = [...mathQ, ...animals, ...birds, ...space, ...science, ...reading, ...geography];
-      return shuffle(allQuestions);
+      return shuffle(validQuestions).slice(0, questionCount);
     }
     
     function generateAnswerOptions(question) {
       if (question.topic === 'math') {
         const correct = parseInt(question.a);
         const options = new Set([correct]);
-        while (options.size < 4) {
-          const offset = Math.floor(Math.random() * 5) - 2;
+        
+        // Dynamically adjust offset range based on correct answer
+        const range = Math.max(5, correct > 20 ? 20 : 5);
+        const maxAttempts = 100;
+        let attempts = 0;
+        
+        while (options.size < 4 && attempts < maxAttempts) {
+          attempts++;
+          const offset = (Math.floor(Math.random() * (range * 2 + 1)) - range);
           const wrong = correct + offset;
-          if (wrong > 0 && wrong !== correct && wrong <= 20) options.add(wrong);
+          if (wrong > 0 && wrong !== correct) options.add(wrong);
         }
+        
+        // If we still don't have 4 options, add simple variations
+        let i = 1;
+        while (options.size < 4) {
+          const wrong = correct - i;
+          if (wrong > 0 && !options.has(wrong)) {
+            options.add(wrong);
+          }
+          const wrong2 = correct + i;
+          if (!options.has(wrong2)) {
+            options.add(wrong2);
+          }
+          i++;
+        }
+        
         return shuffle([...options].map(n => String(n)));
       } else {
         const correct = question.a.toLowerCase();
@@ -522,7 +725,127 @@
       }
     }
     
-    // ============ PROGRESS MANAGEMENT ============
+    // ============ SETTINGS MANAGEMENT ============
+    let currentSettings = {
+      difficulty: 'easy',
+      questionCount: 10,
+      selectedTopics: ['math', 'animals', 'birds', 'space', 'science', 'reading', 'geography']
+    };
+    
+    async function loadSettings() {
+      try {
+        const response = await fetch('/progress.json');
+        if (response.ok) {
+          const data = await response.json();
+          if (data.settings) {
+            currentSettings = data.settings;
+          }
+        }
+      } catch (error) {
+        // Use defaults if server unavailable
+      }
+      return currentSettings;
+    }
+    
+    function suggestAdaptiveDifficulty(data) {
+      if (!data.history || data.history.length < 5) return; // Need enough history
+      
+      const recentQuizzes = data.history.slice(-10);
+      const recentCorrect = recentQuizzes.filter(q => q.correct).length;
+      const accuracy = recentCorrect / recentQuizzes.length;
+      
+      if (accuracy >= 0.85 && currentSettings.difficulty !== 'hard') {
+        // Show suggestion to try harder difficulty
+        const suggestion = document.createElement('div');
+        suggestion.style.cssText = 'background: #e8f5e9; color: #2e7d32; padding: 10px; border-radius: 8px; margin-bottom: 15px; font-size: 14px;';
+        suggestion.textContent = '✨ Great job! Your recent quizzes show 85%+ accuracy. Consider trying Hard mode!';
+        const settingsPanel = document.getElementById('settings-panel');
+        const settingGroup = settingsPanel.querySelector('.setting-group');
+        settingsPanel.insertBefore(suggestion, settingGroup);
+      } else if (accuracy < 0.5 && currentSettings.difficulty !== 'easy') {
+        // Suggest easier difficulty
+        const suggestion = document.createElement('div');
+        suggestion.style.cssText = 'background: #fff3e0; color: #e65100; padding: 10px; border-radius: 8px; margin-bottom: 15px; font-size: 14px;';
+        suggestion.textContent = '📚 Building confidence! Try Easy mode to master the basics.';
+        const settingsPanel = document.getElementById('settings-panel');
+        const settingGroup = settingsPanel.querySelector('.setting-group');
+        settingsPanel.insertBefore(suggestion, settingGroup);
+      }
+    }
+    
+    async function saveSettings() {
+      try {
+        const response = await fetch('/progress.json');
+        let progress = {};
+        if (response.ok) {
+          progress = await response.json();
+        } else {
+          progress = createDefaultProgress();
+        }
+        progress.settings = currentSettings;
+        await fetch('/progress.json', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(progress)
+        });
+      } catch (error) {
+        console.log('Could not save settings to server');
+      }
+    }
+    
+    function applySettingsToUI() {
+      document.getElementById('difficulty-select').value = currentSettings.difficulty;
+      document.getElementById('question-count').value = currentSettings.questionCount;
+      document.getElementById('question-count-display').textContent = currentSettings.questionCount;
+      
+      document.querySelectorAll('.topic-checkbox input').forEach(checkbox => {
+        checkbox.checked = currentSettings.selectedTopics.includes(checkbox.value);
+      });
+    }
+    
+    function collectSettingsFromUI() {
+      currentSettings.difficulty = document.getElementById('difficulty-select').value;
+      currentSettings.questionCount = parseInt(document.getElementById('question-count').value);
+      
+      currentSettings.selectedTopics = [];
+      document.querySelectorAll('.topic-checkbox input:checked').forEach(checkbox => {
+        currentSettings.selectedTopics.push(checkbox.value);
+      });
+      
+      if (!currentSettings.selectedTopics.length) {
+        alert('Please select at least one topic for the quiz.');
+        return false;
+      }
+      return true;
+    }
+    
+    // ============ QUESTION LOADING ============
+    async function loadQuestions() {
+      try {
+        // Load question bank from server
+        if (Object.keys(QUESTION_BANK).length === 0) {
+          const response = await fetch('/questions.json');
+          if (response.ok) {
+            QUESTION_BANK = await response.json();
+          }
+        }
+        
+        // Generate questions using the loaded question bank
+        const questions = generateDailyQuestions(currentSettings);
+        return questions;
+      } catch (error) {
+        console.error('Error loading questions:', error);
+        // Fallback: Return empty array and user will see error
+        return [];
+      }
+    }
+    
+    function saveProgressLocal() {
+      try {
+        localStorage.setItem('shikha-quiz-progress', JSON.stringify(progress));
+      } catch (e) { console.log('Could not save to localStorage'); }
+    }
+    
     function createDefaultProgress() {
       return {
         childName: "Shikha",
@@ -531,19 +854,21 @@
         dailyStreak: 0,
         lastPlayDate: null,
         history: [],
+        settings: {
+          difficulty: "easy",
+          questionCount: 10,
+          selectedTopics: ["math", "animals", "birds", "space", "science", "reading", "geography"]
+        },
         topicStats: {
-          math: { correct: 0, total: 0 }, animals: { correct: 0, total: 0 },
-          birds: { correct: 0, total: 0 }, space: { correct: 0, total: 0 },
-          science: { correct: 0, total: 0 }, reading: { correct: 0, total: 0 },
+          math: { correct: 0, total: 0 },
+          animals: { correct: 0, total: 0 },
+          birds: { correct: 0, total: 0 },
+          space: { correct: 0, total: 0 },
+          science: { correct: 0, total: 0 },
+          reading: { correct: 0, total: 0 },
           geography: { correct: 0, total: 0 }
         }
       };
-    }
-    
-    function saveProgressLocal() {
-      try {
-        localStorage.setItem('shikha-quiz-progress', JSON.stringify(progress));
-      } catch (e) { console.log('Could not save to localStorage'); }
     }
     
     function loadProgressLocal() {
@@ -566,6 +891,63 @@
       document.getElementById('level-badge').textContent = `Level ${progress.currentLevel} - ${getLevelTitle(progress.currentLevel)}`;
     }
     
+    function updateWeeklyProgress() {
+      const today = new Date();
+      const weekData = [];
+      
+      // Get last 7 days
+      for (let i = 6; i >= 0; i--) {
+        const date = new Date(today);
+        date.setDate(date.getDate() - i);
+        const dateStr = date.toISOString().split('T')[0];
+        
+        // Count correct answers for this day
+        const dayQuizzes = progress.history.filter(h => h.date === dateStr);
+        const dayCorrect = dayQuizzes.filter(h => h.correct).length;
+        const dayTotal = dayQuizzes.length;
+        const accuracy = dayTotal > 0 ? Math.round((dayCorrect / dayTotal) * 100) : 0;
+        
+        weekData.push({
+          date: dateStr,
+          day: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][date.getDay()],
+          accuracy: accuracy,
+          count: dayTotal
+        });
+      }
+      
+      // Only show if there's data
+      const hasData = weekData.some(d => d.count > 0);
+      const trendContainer = document.getElementById('progress-trends');
+      const chartContainer = document.getElementById('weekly-chart');
+      
+      if (!hasData || progress.history.length === 0) {
+        trendContainer.style.display = 'none';
+        return;
+      }
+      
+      trendContainer.style.display = 'block';
+      chartContainer.innerHTML = '';
+      
+      const maxHeight = 100;
+      weekData.forEach(day => {
+        const bar = document.createElement('div');
+        bar.className = 'day-bar';
+        const height = day.accuracy > 0 ? (day.accuracy / 100) * maxHeight : 2; // Minimum height if any data
+        bar.style.height = height + 'px';
+        bar.title = `${day.day}: ${day.accuracy}% (${day.count} quiz${day.count !== 1 ? 'zes' : ''})`;
+        
+        if (day.count > 0) {
+          bar.innerHTML = `
+            <div class="day-value">${day.accuracy}%</div>
+            <div class="day-label">${day.day}</div>
+          `;
+        } else {
+          bar.innerHTML = `<div class="day-label">${day.day}</div>`;
+        }
+        chartContainer.appendChild(bar);
+      });
+    }
+    
     function updateParentSummary() {
       const container = document.getElementById('topic-stats');
       container.innerHTML = '';
@@ -578,9 +960,13 @@
         
         const div = document.createElement('div');
         div.className = `topic-stat ${needsHelp ? 'needs-help' : ''}`;
+        const attempts = stats.total > 0 ? `${stats.correct}/${stats.total}` : '0/0';
         div.innerHTML = `
           <div class="topic-stat-name">${getTopicEmoji(topic)} ${topic.charAt(0).toUpperCase() + topic.slice(1)}</div>
           <div class="topic-stat-value">${accuracy}%</div>
+          <div style="font-size: 12px; color: #999;">${attempts} correctji(topic)} ${topic.charAt(0).toUpperCase() + topic.slice(1)}</div>
+          <div class="topic-stat-value">${accuracy}%</div>
+          <div style="font-size: 12px; color: #999;">${attempts} correct</div>
         `;
         container.appendChild(div);
       }
@@ -592,15 +978,31 @@
       } else {
         notice.style.display = 'none';
       }
+      
+      // Update weekly progress chart
+      updateWeeklyProgress();
     }
     
     function displayQuestion() {
+      console.log(`Displaying question ${currentQuestion + 1} of ${questions.length}`);
+      
       if (currentQuestion >= questions.length) {
+        console.log('All questions completed, showing celebration');
         showCelebration();
         return;
       }
       
       const q = questions[currentQuestion];
+      console.log('Current question:', q);
+      
+      if (!q || !q.q || q.a === undefined) {
+        console.error('Invalid question:', q);
+        // Skip invalid question
+        currentQuestion++;
+        displayQuestion();
+        return;
+      }
+      
       const topicClass = `topic-${q.topic}`;
       
       document.getElementById('question-number').textContent = `Question ${currentQuestion + 1} of ${questions.length}`;
@@ -618,7 +1020,7 @@
         btn.textContent = option.charAt(0).toUpperCase() + option.slice(1);
         btn.onclick = () => checkAnswer(option, btn);
         grid.appendChild(btn);
-      });
+      })
       
       hintsUsed = 0;
       attempts = 0;
@@ -640,12 +1042,16 @@
     }
     
     function checkAnswer(selected, btn) {
+      console.log(`Checking answer for question ${currentQuestion + 1}: selected="${selected}"`);
       const q = questions[currentQuestion];
+      console.log('Question data:', q);
       attempts++;
       
       const correctAnswer = q.topic === 'math' ? String(q.a) : q.a.toLowerCase();
       const selectedAnswer = selected.toLowerCase();
       const isCorrect = correctAnswer === selectedAnswer || correctAnswer.includes(selectedAnswer) || selectedAnswer.includes(correctAnswer);
+      
+      console.log(`Correct answer: "${correctAnswer}", Selected: "${selectedAnswer}", Is correct: ${isCorrect}`);
       
       document.querySelectorAll('.answer-btn').forEach(b => b.disabled = true);
       
@@ -705,30 +1111,44 @@
       saveProgressLocal();
       updateStats();
       
+      // Calculate accuracy and performance message
+      const accuracy = Math.round((sessionCorrect / questions.length) * 100);
+      const isImprovement = progress.topicStats.math && progress.topicStats.math.total > 0;
+      
+      // Suggest next difficulty
+      let nextDifficultyTip = '';
+      if (accuracy >= 80) {
+        nextDifficultyTip = ' Try Hard difficulty next time!';
+      } else if (accuracy <= 50) {
+        nextDifficultyTip = ' Review Easy mode to build confidence!';
+      }
+      
       const stars = '⭐'.repeat(sessionCorrect);
       document.getElementById('stars-earned').textContent = stars || '🌟';
       
       let message = '';
-      if (sessionCorrect >= 9) message = '🎉 PERFECT SCORE! You are amazing! 🎉';
-      else if (sessionCorrect >= 7) message = '🌟 Fantastic work, Shikha! 🌟';
-      else if (sessionCorrect >= 5) message = '👍 Good job! Keep practicing! 👍';
-      else message = '💪 Keep going! You can do it! 💪';
+      if (sessionCorrect === questions.length) {
+        message = `🎉 PERFECT SCORE! You are amazing! 🎉 ${accuracy}% correct.${nextDifficultyTip}`;
+      } else if (sessionCorrect >= Math.ceil(questions.length * 0.8)) {
+        message = `🌟 Fantastic work! ${accuracy}% correct.${nextDifficultyTip}`;
+      } else if (sessionCorrect >= Math.ceil(questions.length * 0.6)) {
+        message = `👍 Good job! ${accuracy}% correct.${nextDifficultyTip}`;
+      } else if (sessionCorrect >= Math.ceil(questions.length * 0.4)) {
+        message = `💪 Keep going! ${accuracy}% correct.${nextDifficultyTip}`;
+      } else {
+        message = `📚 Let's practice more! ${accuracy}% correct.${nextDifficultyTip}`;
+      }
       document.getElementById('celebration-text').textContent = message;
       
       updateParentSummary();
     }
     
     function startNewQuiz() {
-      currentQuestion = 0;
-      sessionCorrect = 0;
-      questions = generateDailyQuestions();
-      document.getElementById('quiz-section').style.display = 'block';
-      document.getElementById('celebration').classList.remove('show');
-      displayQuestion();
+      location.reload(); // Reload to show settings again
     }
     
     // ============ INITIALIZATION ============
-    function init() {
+    async function init() {
       try {
         const today = new Date();
         const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
@@ -737,14 +1157,55 @@
         progress = loadProgressLocal();
         updateStats();
         
-        questions = generateDailyQuestions();
+        await loadSettings();
+        applySettingsToUI();
+        
+        // Show settings panel
+        document.getElementById('settings-panel').style.display = 'block';
+        document.getElementById('quiz-section').style.display = 'none';
+        
+        // Add event listeners
+        document.getElementById('question-count').addEventListener('input', (e) => {
+          document.getElementById('question-count-display').textContent = e.target.value;
+        });
+        
+        document.getElementById('start-quiz-btn').addEventListener('click', async () => {
+          const valid = collectSettingsFromUI();
+          if (!valid) return;
+          await saveSettings();
+          await startQuiz();
+        });
+        
+        // Theme toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        themeToggle.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+        
+        themeToggle.addEventListener('click', () => {
+          const currentTheme = document.documentElement.getAttribute('data-theme');
+          const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', newTheme);
+          localStorage.setItem('theme', newTheme);
+          themeToggle.textContent = newTheme === 'dark' ? '☀️' : '🌙';
+        });
+        
         updateParentSummary();
-        displayQuestion();
       } catch (error) {
         console.error('Init error:', error);
         document.getElementById('error-box').style.display = 'block';
         document.getElementById('error-text').textContent = 'Error loading quiz: ' + error.message;
       }
+    }
+    
+    async function startQuiz() {
+      document.getElementById('settings-panel').style.display = 'none';
+      document.getElementById('quiz-section').style.display = 'block';
+      
+      currentQuestion = 0;
+      sessionCorrect = 0;
+      questions = await loadQuestions();
+      displayQuestion();
     }
     
     init();

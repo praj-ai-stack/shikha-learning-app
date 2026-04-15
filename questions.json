@@ -1,0 +1,119 @@
+{
+  "math": {
+    "addition": [
+      { "q": "2 + 3 = ?", "a": 5 }, { "q": "1 + 4 = ?", "a": 5 }, { "q": "3 + 2 = ?", "a": 5 },
+      { "q": "4 + 1 = ?", "a": 5 }, { "q": "2 + 5 = ?", "a": 7 }, { "q": "5 + 2 = ?", "a": 7 },
+      { "q": "1 + 6 = ?", "a": 7 }, { "q": "6 + 1 = ?", "a": 7 }, { "q": "3 + 4 = ?", "a": 7 },
+      { "q": "4 + 3 = ?", "a": 7 }, { "q": "2 + 6 = ?", "a": 8 }, { "q": "6 + 2 = ?", "a": 8 },
+      { "q": "3 + 5 = ?", "a": 8 }, { "q": "5 + 3 = ?", "a": 8 }, { "q": "1 + 7 = ?", "a": 8 },
+      { "q": "7 + 1 = ?", "a": 8 }, { "q": "4 + 4 = ?", "a": 8 }, { "q": "2 + 7 = ?", "a": 9 },
+      { "q": "7 + 2 = ?", "a": 9 }, { "q": "3 + 6 = ?", "a": 9 }, { "q": "6 + 3 = ?", "a": 9 },
+      { "q": "1 + 8 = ?", "a": 9 }, { "q": "8 + 1 = ?", "a": 9 }, { "q": "4 + 5 = ?", "a": 9 },
+      { "q": "5 + 4 = ?", "a": 9 }, { "q": "3 + 7 = ?", "a": 10 }, { "q": "7 + 3 = ?", "a": 10 },
+      { "q": "2 + 8 = ?", "a": 10 }, { "q": "8 + 2 = ?", "a": 10 }, { "q": "4 + 6 = ?", "a": 10 },
+      { "q": "6 + 4 = ?", "a": 10 }, { "q": "5 + 5 = ?", "a": 10 }, { "q": "1 + 9 = ?", "a": 10 },
+      { "q": "9 + 1 = ?", "a": 10 }, { "q": "7 + 8 = ?", "a": 15 }, { "q": "9 + 6 = ?", "a": 15 }, { "q": "8 + 9 = ?", "a": 17 }, { "q": "10 + 10 = ?", "a": 20 }
+    ],
+    "subtraction": [
+      { "q": "5 - 2 = ?", "a": 3 }, { "q": "5 - 3 = ?", "a": 2 }, { "q": "6 - 1 = ?", "a": 5 },
+      { "q": "6 - 5 = ?", "a": 1 }, { "q": "7 - 1 = ?", "a": 6 }, { "q": "7 - 6 = ?", "a": 1 },
+      { "q": "7 - 2 = ?", "a": 5 }, { "q": "7 - 5 = ?", "a": 2 }, { "q": "7 - 3 = ?", "a": 4 },
+      { "q": "7 - 4 = ?", "a": 3 }, { "q": "8 - 1 = ?", "a": 7 }, { "q": "8 - 7 = ?", "a": 1 },
+      { "q": "8 - 2 = ?", "a": 6 }, { "q": "8 - 6 = ?", "a": 2 }, { "q": "8 - 3 = ?", "a": 5 },
+      { "q": "8 - 5 = ?", "a": 3 }, { "q": "8 - 4 = ?", "a": 4 }, { "q": "9 - 1 = ?", "a": 8 },
+      { "q": "9 - 8 = ?", "a": 1 }, { "q": "9 - 2 = ?", "a": 7 }, { "q": "9 - 7 = ?", "a": 2 },
+      { "q": "9 - 3 = ?", "a": 6 }, { "q": "9 - 6 = ?", "a": 3 }, { "q": "9 - 4 = ?", "a": 5 },
+      { "q": "9 - 5 = ?", "a": 4 }, { "q": "10 - 1 = ?", "a": 9 }, { "q": "10 - 9 = ?", "a": 1 },
+      { "q": "10 - 2 = ?", "a": 8 }, { "q": "10 - 8 = ?", "a": 2 }, { "q": "10 - 3 = ?", "a": 7 },
+      { "q": "10 - 7 = ?", "a": 3 }, { "q": "10 - 4 = ?", "a": 6 }, { "q": "10 - 6 = ?", "a": 4 },
+      { "q": "10 - 5 = ?", "a": 5 }, { "q": "12 - 7 = ?", "a": 5 }, { "q": "15 - 9 = ?", "a": 6 }, { "q": "18 - 5 = ?", "a": 13 }
+    ],
+    "multiplication": [
+      { "q": "2 × 1 = ?", "a": 2 }, { "q": "2 × 2 = ?", "a": 4 }, { "q": "2 × 3 = ?", "a": 6 },
+      { "q": "3 × 2 = ?", "a": 6 }, { "q": "2 × 4 = ?", "a": 8 }, { "q": "4 × 2 = ?", "a": 8 },
+      { "q": "2 × 5 = ?", "a": 10 }, { "q": "5 × 2 = ?", "a": 10 }, { "q": "3 × 3 = ?", "a": 9 },
+      { "q": "3 × 1 = ?", "a": 3 }, { "q": "1 × 3 = ?", "a": 3 }, { "q": "4 × 1 = ?", "a": 4 },
+      { "q": "1 × 4 = ?", "a": 4 }, { "q": "5 × 1 = ?", "a": 5 }, { "q": "1 × 5 = ?", "a": 5 }
+    ],
+    "division": [
+      { "q": "10 ÷ 2 = ?", "a": 5 }, { "q": "12 ÷ 3 = ?", "a": 4 }, { "q": "15 ÷ 3 = ?", "a": 5 }, { "q": "18 ÷ 2 = ?", "a": 9 }, { "q": "20 ÷ 4 = ?", "a": 5 }
+    ]
+  },
+  "animals": [
+    { "q": "What sound does a dog make?", "a": "woof", "hints": ["It says woof woof!", "Dogs say woof!"] },
+    { "q": "What do cows give us?", "a": "milk", "hints": ["White drink from a farm animal", "Cows give us milk!"] },
+    { "q": "Where does a fish live?", "a": "water", "hints": ["Something wet!", "Fish swim in water!"] },
+    { "q": "What is a baby cat called?", "a": "kitten", "hints": ["It starts with K!", "A baby cat is a kitten!"] },
+    { "q": "How many legs does a spider have?", "a": "8", "hints": ["Count them: 1, 2, 3... 8!", "Spiders have 8 legs!"] },
+    { "q": "What animal says 'meow'?", "a": "cat", "hints": ["It's soft and furry!", "Cats say meow!"] },
+    { "q": "What do rabbits love to eat?", "a": "carrot", "hints": ["Orange and crunchy!", "Bugs Bunny loves carrots!"] },
+    { "q": "Where do penguins live?", "a": "cold places", "hints": ["Very cold, icy places", "Antarctica!"] },
+    { "q": "What animal has a long trunk?", "a": "elephant", "hints": ["It's the biggest land animal!", "Elephants have trunks!"] },
+    { "q": "What do butterflies come from?", "a": "caterpillar", "hints": ["They wiggle and crawl first!", "Caterpillars become butterflies!"] },
+    { "q": "How many legs does a dog have?", "a": "4", "hints": ["Count: front two, back two!", "Dogs have 4 legs!"] },
+    { "q": "What animal builds dams?", "a": "beaver", "hints": ["They love trees!", "Beavers build dams!"] },
+    { "q": "What is a baby cow called?", "a": "calf", "hints": ["It starts with C!", "A baby cow is a calf!"] },
+    { "q": "Where does a turtle hide?", "a": "shell", "hints": ["It carries its home!", "Turtles go inside their shell!"] },
+    { "q": "What animal hops?", "a": "frog", "hints": ["They sit on lily pads!", "Frogs hop and jump!"] }
+  ],
+  "birds": [
+    { "q": "What bird says 'tweet tweet'?", "a": "sparrow", "hints": ["Small brown bird", "A little singing bird!"] },
+    { "q": "What bird is black and white?", "a": "penguin", "hints": ["It cannot fly!", "Lives in cold places!"] },
+    { "q": "What bird lays eggs?", "a": "hen", "hints": ["It clucks!", "Farm birds lay eggs!"] },
+    { "q": "What bird has a long neck?", "a": "flamingo", "hints": ["Stands on one leg!", "Pink bird!"] },
+    { "q": "What bird says 'caw caw'?", "a": "crow", "hints": ["Black bird", "Loud black bird!"] },
+    { "q": "What bird can fly high?", "a": "eagle", "hints": ["King of birds!", "Eagles soar!"] },
+    { "q": "What bird says 'quack quack'?", "a": "duck", "hints": ["Near ponds!", "Ducks say quack!"] },
+    { "q": "What bird is yellow?", "a": "canary", "hints": ["Small yellow singer!", "Like a little sun!"] },
+    { "q": "What bird has colorful feathers?", "a": "parrot", "hints": ["Very colorful!", "Copies sounds!"] },
+    { "q": "What bird hunts at night?", "a": "owl", "hints": ["It says 'hoo hoo'!", "Owl is awake at night!"] }
+  ],
+  "space": [
+    { "q": "What do we see at night that twinkles?", "a": "star", "hints": ["There are billions!", "Stars twinkle!"] },
+    { "q": "What is the name of our planet?", "a": "earth", "hints": ["We live on it!", "Third from the Sun!"] },
+    { "q": "What shape is the Moon?", "a": "circle", "hints": ["Round like a ball!", "Sometimes it's round!"] },
+    { "q": "What do astronauts wear on their heads?", "a": "helmet", "hints": ["To breathe in space!", "Space helmet!"] },
+    { "q": "What do we see during the day?", "a": "sun", "hints": ["Gives us light!", "Bright and warm!"] },
+    { "q": "How many legs does an astronaut have?", "a": "2", "hints": ["Same as us!", "People have 2 legs!"] },
+    { "q": "What do rockets fly in?", "a": "space", "hints": ["Big and dark!", "Stars are in space!"] },
+    { "q": "What is the Sun?", "a": "star", "hints": ["Big ball of fire!", "A star!"] },
+    { "q": "What do we call someone who goes to space?", "a": "astronaut", "hints": ["Like Neil Armstrong!", "Space explorer!"] },
+    { "q": "What do planets go around?", "a": "sun", "hints": ["Hot and bright!", "Center of solar system!"] }
+  ],
+  "science": [
+    { "q": "What do plants need to grow?", "a": "water", "hints": ["Give plants this daily!", "Water helps plants grow!"] },
+    { "q": "What is it when it's cloudy and rainy?", "a": "cloudy", "hints": ["Grey sky!", "Sometimes it's cloudy!"] },
+    { "q": "What do we need to see?", "a": "eyes", "hints": ["Two of them!", "We see with eyes!"] },
+    { "q": "What is one state of water?", "a": "ice", "hints": ["Cold and solid!", "Solid water is ice!"] },
+    { "q": "What planet do we live on?", "a": "earth", "hints": ["Blue and green!", "Our home!"] },
+    { "q": "What makes a rainbow?", "a": "rain", "hints": ["Colors after rain!", "Rainbow comes after rain!"] },
+    { "q": "What do bees make from flowers?", "a": "honey", "hints": ["Sweet and yellow!", "Bees make honey!"] },
+    { "q": "What are parts of a plant?", "a": "roots", "hints": ["Under the ground!", "Roots, stem, leaves!"] },
+    { "q": "What do we use to hear?", "a": "ears", "hints": ["Two of them!", "We hear with ears!"] },
+    { "q": "What is the weather when sun shines bright?", "a": "sunny", "hints": ["Hot and bright!", "Clear sunny day!"] }
+  ],
+  "reading": [
+    { "q": "What letter does 'Apple' start with?", "a": "A", "hints": ["It's the first letter!", "A for Apple!"] },
+    { "q": "What letter does 'Ball' start with?", "a": "B", "hints": ["It's the first letter!", "B for Ball!"] },
+    { "q": "How many letters are in 'cat'?", "a": "3", "hints": ["Count: c-a-t!", "Three letters!"] },
+    { "q": "What letter does 'Dog' start with?", "a": "D", "hints": ["It's the first letter!", "D for Dog!"] },
+    { "q": "What letter does 'Elephant' start with?", "a": "E", "hints": ["Long word!", "E for Elephant!"] },
+    { "q": "What is the opposite of 'big'?", "a": "small", "hints": ["Little, tiny!", "Small is the opposite!"] },
+    { "q": "What letter does 'Fish' start with?", "a": "F", "hints": ["Swims in water!", "F for Fish!"] },
+    { "q": "What letter does 'Goat' start with?", "a": "G", "hints": ["Farm animal!", "G for Goat!"] },
+    { "q": "What is the opposite of 'up'?", "a": "down", "hints": ["The other way!", "Down is the opposite!"] },
+    { "q": "How many letters in 'sun'?", "a": "3", "hints": ["Count: s-u-n!", "Three letters!"] }
+  ],
+  "geography": [
+    { "q": "What do we call the water around land?", "a": "ocean", "hints": ["Very big water!", "The ocean!"] },
+    { "q": "What is the name of our country?", "a": "india", "hints": ["Where we live!", "India!"] },
+    { "q": "What do trees grow from?", "a": "seeds", "hints": ["Under the ground!", "Seeds grow into trees!"] },
+    { "q": "What do we call the place with sand and water?", "a": "beach", "hints": ["Where waves crash!", "Fun at the beach!"] },
+    { "q": "What is the biggest ocean?", "a": "pacific", "hints": ["Very very big!", "Pacific Ocean!"] },
+    { "q": "What do we breathe?", "a": "air", "hints": ["We can't see it!", "Air all around us!"] },
+    { "q": "What continent has penguins?", "a": "antarctica", "hints": ["Very cold!", "Antarctica!"] },
+    { "q": "What is a river of melted ice?", "a": "stream", "hints": ["Small flowing water!", "A stream!"] },
+    { "q": "What do we call a forest full of trees?", "a": "jungle", "hints": ["Wild animals live here!", "Dense forest!"] },
+    { "q": "What is the biggest continent?", "a": "asia", "hints": ["Largest land!", "Asia!"] }
+  ]
+}

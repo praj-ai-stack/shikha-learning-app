@@ -18,67 +18,171 @@ const AGENT_EMOJI = "🌟";
 
 const QUESTIONS = {
   math: {
-    addition: [
-      // Easy (sums under 10)
-      { q: "2 + 3 = ?", a: 5 }, { q: "1 + 4 = ?", a: 5 }, { q: "3 + 2 = ?", a: 5 },
-      { q: "4 + 1 = ?", a: 5 }, { q: "2 + 5 = ?", a: 7 }, { q: "5 + 2 = ?", a: 7 },
-      { q: "1 + 6 = ?", a: 7 }, { q: "6 + 1 = ?", a: 7 }, { q: "3 + 4 = ?", a: 7 },
-      { q: "4 + 3 = ?", a: 7 }, { q: "2 + 6 = ?", a: 8 }, { q: "6 + 2 = ?", a: 8 },
-      { q: "3 + 5 = ?", a: 8 }, { q: "5 + 3 = ?", a: 8 }, { q: "1 + 7 = ?", a: 8 },
-      { q: "7 + 1 = ?", a: 8 }, { q: "4 + 4 = ?", a: 8 }, { q: "2 + 7 = ?", a: 9 },
-      { q: "7 + 2 = ?", a: 9 }, { q: "3 + 6 = ?", a: 9 }, { q: "6 + 3 = ?", a: 9 },
-      { q: "1 + 8 = ?", a: 9 }, { q: "8 + 1 = ?", a: 9 }, { q: "4 + 5 = ?", a: 9 },
-      { q: "5 + 4 = ?", a: 9 }, { q: "3 + 7 = ?", a: 10 }, { q: "7 + 3 = ?", a: 10 },
-      { q: "2 + 8 = ?", a: 10 }, { q: "8 + 2 = ?", a: 10 }, { q: "4 + 6 = ?", a: 10 },
-      { q: "6 + 4 = ?", a: 10 }, { q: "5 + 5 = ?", a: 10 }, { q: "1 + 9 = ?", a: 10 },
-      { q: "9 + 1 = ?", a: 10 }
-    ],
-    subtraction: [
-      // Easy (results 0-10)
-      { q: "5 - 2 = ?", a: 3 }, { q: "5 - 3 = ?", a: 2 }, { q: "6 - 1 = ?", a: 5 },
-      { q: "6 - 5 = ?", a: 1 }, { q: "7 - 1 = ?", a: 6 }, { q: "7 - 6 = ?", a: 1 },
-      { q: "7 - 2 = ?", a: 5 }, { q: "7 - 5 = ?", a: 2 }, { q: "7 - 3 = ?", a: 4 },
-      { q: "7 - 4 = ?", a: 3 }, { q: "8 - 1 = ?", a: 7 }, { q: "8 - 7 = ?", a: 1 },
-      { q: "8 - 2 = ?", a: 6 }, { q: "8 - 6 = ?", a: 2 }, { q: "8 - 3 = ?", a: 5 },
-      { q: "8 - 5 = ?", a: 3 }, { q: "8 - 4 = ?", a: 4 }, { q: "9 - 1 = ?", a: 8 },
-      { q: "9 - 8 = ?", a: 1 }, { q: "9 - 2 = ?", a: 7 }, { q: "9 - 7 = ?", a: 2 },
-      { q: "9 - 3 = ?", a: 6 }, { q: "9 - 6 = ?", a: 3 }, { q: "9 - 4 = ?", a: 5 },
-      { q: "9 - 5 = ?", a: 4 }, { q: "10 - 1 = ?", a: 9 }, { q: "10 - 9 = ?", a: 1 },
-      { q: "10 - 2 = ?", a: 8 }, { q: "10 - 8 = ?", a: 2 }, { q: "10 - 3 = ?", a: 7 },
-      { q: "10 - 7 = ?", a: 3 }, { q: "10 - 4 = ?", a: 6 }, { q: "10 - 6 = ?", a: 4 },
-      { q: "10 - 5 = ?", a: 5 }
-    ],
-    multiplication: [
-      // Focus on 2, 3, 4, 5 times tables (easy)
-      { q: "2 × 1 = ?", a: 2 }, { q: "2 × 2 = ?", a: 4 }, { q: "2 × 3 = ?", a: 6 },
-      { q: "3 × 2 = ?", a: 6 }, { q: "2 × 4 = ?", a: 8 }, { q: "4 × 2 = ?", a: 8 },
-      { q: "2 × 5 = ?", a: 10 }, { q: "5 × 2 = ?", a: 10 }, { q: "3 × 3 = ?", a: 9 },
-      { q: "3 × 1 = ?", a: 3 }, { q: "1 × 3 = ?", a: 3 }, { q: "4 × 1 = ?", a: 4 },
-      { q: "1 × 4 = ?", a: 4 }, { q: "5 × 1 = ?", a: 5 }, { q: "1 × 5 = ?", a: 5 },
-      { q: "2 × 2 = ?", a: 4 }
-    ]
+    easy: {
+      addition: [
+        { q: "2 + 3 = ?", a: 5 }, { q: "1 + 4 = ?", a: 5 }, { q: "3 + 2 = ?", a: 5 },
+        { q: "4 + 1 = ?", a: 5 }, { q: "2 + 5 = ?", a: 7 }, { q: "5 + 2 = ?", a: 7 },
+        { q: "1 + 6 = ?", a: 7 }, { q: "6 + 1 = ?", a: 7 }, { q: "3 + 4 = ?", a: 7 },
+        { q: "4 + 3 = ?", a: 7 }, { q: "2 + 6 = ?", a: 8 }, { q: "6 + 2 = ?", a: 8 },
+        { q: "3 + 5 = ?", a: 8 }, { q: "5 + 3 = ?", a: 8 }, { q: "1 + 7 = ?", a: 8 },
+        { q: "7 + 1 = ?", a: 8 }, { q: "4 + 4 = ?", a: 8 }, { q: "2 + 7 = ?", a: 9 },
+        { q: "7 + 2 = ?", a: 9 }, { q: "3 + 6 = ?", a: 9 }, { q: "6 + 3 = ?", a: 9 },
+        { q: "1 + 8 = ?", a: 9 }, { q: "8 + 1 = ?", a: 9 }, { q: "4 + 5 = ?", a: 9 },
+        { q: "5 + 4 = ?", a: 9 }, { q: "3 + 7 = ?", a: 10 }, { q: "7 + 3 = ?", a: 10 },
+        { q: "2 + 8 = ?", a: 10 }, { q: "8 + 2 = ?", a: 10 }, { q: "4 + 6 = ?", a: 10 },
+        { q: "6 + 4 = ?", a: 10 }, { q: "5 + 5 = ?", a: 10 }, { q: "1 + 9 = ?", a: 10 },
+        { q: "9 + 1 = ?", a: 10 }
+      ],
+      subtraction: [
+        { q: "5 - 2 = ?", a: 3 }, { q: "5 - 3 = ?", a: 2 }, { q: "6 - 1 = ?", a: 5 },
+        { q: "6 - 5 = ?", a: 1 }, { q: "7 - 1 = ?", a: 6 }, { q: "7 - 6 = ?", a: 1 },
+        { q: "7 - 2 = ?", a: 5 }, { q: "7 - 5 = ?", a: 2 }, { q: "7 - 3 = ?", a: 4 },
+        { q: "7 - 4 = ?", a: 3 }, { q: "8 - 1 = ?", a: 7 }, { q: "8 - 7 = ?", a: 1 },
+        { q: "8 - 2 = ?", a: 6 }, { q: "8 - 6 = ?", a: 2 }, { q: "8 - 3 = ?", a: 5 },
+        { q: "8 - 5 = ?", a: 3 }, { q: "8 - 4 = ?", a: 4 }, { q: "9 - 1 = ?", a: 8 },
+        { q: "9 - 8 = ?", a: 1 }, { q: "9 - 2 = ?", a: 7 }, { q: "9 - 7 = ?", a: 2 },
+        { q: "9 - 3 = ?", a: 6 }, { q: "9 - 6 = ?", a: 3 }, { q: "9 - 4 = ?", a: 5 },
+        { q: "9 - 5 = ?", a: 4 }, { q: "10 - 1 = ?", a: 9 }, { q: "10 - 9 = ?", a: 1 },
+        { q: "10 - 2 = ?", a: 8 }, { q: "10 - 8 = ?", a: 2 }, { q: "10 - 3 = ?", a: 7 },
+        { q: "10 - 7 = ?", a: 3 }, { q: "10 - 4 = ?", a: 6 }, { q: "10 - 6 = ?", a: 4 },
+        { q: "10 - 5 = ?", a: 5 }
+      ],
+      multiplication: [
+        { q: "2 × 1 = ?", a: 2 }, { q: "2 × 2 = ?", a: 4 }, { q: "2 × 3 = ?", a: 6 },
+        { q: "3 × 2 = ?", a: 6 }, { q: "2 × 4 = ?", a: 8 }, { q: "4 × 2 = ?", a: 8 },
+        { q: "2 × 5 = ?", a: 10 }, { q: "5 × 2 = ?", a: 10 }, { q: "3 × 3 = ?", a: 9 },
+        { q: "3 × 1 = ?", a: 3 }, { q: "1 × 3 = ?", a: 3 }, { q: "4 × 1 = ?", a: 4 },
+        { q: "1 × 4 = ?", a: 4 }, { q: "5 × 1 = ?", a: 5 }, { q: "1 × 5 = ?", a: 5 },
+        { q: "2 × 2 = ?", a: 4 }
+      ]
+    },
+    medium: {
+      addition: [
+        { q: "7 + 8 = ?", a: 15 }, { q: "9 + 6 = ?", a: 15 }, { q: "8 + 7 = ?", a: 15 },
+        { q: "6 + 9 = ?", a: 15 }, { q: "7 + 9 = ?", a: 16 }, { q: "9 + 7 = ?", a: 16 },
+        { q: "8 + 8 = ?", a: 16 }, { q: "6 + 10 = ?", a: 16 }, { q: "10 + 6 = ?", a: 16 },
+        { q: "9 + 8 = ?", a: 17 }, { q: "8 + 9 = ?", a: 17 }, { q: "7 + 10 = ?", a: 17 },
+        { q: "10 + 7 = ?", a: 17 }, { q: "9 + 9 = ?", a: 18 }, { q: "8 + 10 = ?", a: 18 },
+        { q: "10 + 8 = ?", a: 18 }, { q: "9 + 10 = ?", a: 19 }, { q: "10 + 9 = ?", a: 19 },
+        { q: "10 + 10 = ?", a: 20 }
+      ],
+      subtraction: [
+        { q: "12 - 7 = ?", a: 5 }, { q: "13 - 8 = ?", a: 5 }, { q: "14 - 9 = ?", a: 5 },
+        { q: "15 - 10 = ?", a: 5 }, { q: "11 - 6 = ?", a: 5 }, { q: "13 - 7 = ?", a: 6 },
+        { q: "14 - 8 = ?", a: 6 }, { q: "15 - 9 = ?", a: 6 }, { q: "16 - 10 = ?", a: 6 },
+        { q: "12 - 6 = ?", a: 6 }, { q: "13 - 6 = ?", a: 7 }, { q: "14 - 7 = ?", a: 7 },
+        { q: "15 - 8 = ?", a: 7 }, { q: "16 - 9 = ?", a: 7 }, { q: "17 - 10 = ?", a: 7 },
+        { q: "11 - 4 = ?", a: 7 }, { q: "12 - 5 = ?", a: 7 }, { q: "13 - 5 = ?", a: 8 },
+        { q: "14 - 6 = ?", a: 8 }, { q: "15 - 7 = ?", a: 8 }, { q: "16 - 8 = ?", a: 8 },
+        { q: "17 - 9 = ?", a: 8 }, { q: "18 - 10 = ?", a: 8 }
+      ],
+      multiplication: [
+        { q: "6 × 2 = ?", a: 12 }, { q: "2 × 6 = ?", a: 12 }, { q: "7 × 2 = ?", a: 14 },
+        { q: "2 × 7 = ?", a: 14 }, { q: "8 × 2 = ?", a: 16 }, { q: "2 × 8 = ?", a: 16 },
+        { q: "9 × 2 = ?", a: 18 }, { q: "2 × 9 = ?", a: 18 }, { q: "10 × 2 = ?", a: 20 },
+        { q: "2 × 10 = ?", a: 20 }, { q: "3 × 4 = ?", a: 12 }, { q: "4 × 3 = ?", a: 12 },
+        { q: "3 × 5 = ?", a: 15 }, { q: "5 × 3 = ?", a: 15 }, { q: "3 × 6 = ?", a: 18 },
+        { q: "6 × 3 = ?", a: 18 }, { q: "3 × 7 = ?", a: 21 }, { q: "7 × 3 = ?", a: 21 },
+        { q: "3 × 8 = ?", a: 24 }, { q: "8 × 3 = ?", a: 24 }, { q: "3 × 9 = ?", a: 27 },
+        { q: "9 × 3 = ?", a: 27 }, { q: "3 × 10 = ?", a: 30 }, { q: "10 × 3 = ?", a: 30 },
+        { q: "4 × 4 = ?", a: 16 }, { q: "4 × 5 = ?", a: 20 }, { q: "5 × 4 = ?", a: 20 },
+        { q: "4 × 6 = ?", a: 24 }, { q: "6 × 4 = ?", a: 24 }, { q: "4 × 7 = ?", a: 28 },
+        { q: "7 × 4 = ?", a: 28 }, { q: "4 × 8 = ?", a: 32 }, { q: "8 × 4 = ?", a: 32 },
+        { q: "4 × 9 = ?", a: 36 }, { q: "9 × 4 = ?", a: 36 }, { q: "4 × 10 = ?", a: 40 },
+        { q: "10 × 4 = ?", a: 40 }, { q: "5 × 5 = ?", a: 25 }, { q: "5 × 6 = ?", a: 30 },
+        { q: "6 × 5 = ?", a: 30 }, { q: "5 × 7 = ?", a: 35 }, { q: "7 × 5 = ?", a: 35 },
+        { q: "5 × 8 = ?", a: 40 }, { q: "8 × 5 = ?", a: 40 }, { q: "5 × 9 = ?", a: 45 },
+        { q: "9 × 5 = ?", a: 45 }, { q: "5 × 10 = ?", a: 50 }, { q: "10 × 5 = ?", a: 50 },
+        { q: "6 × 6 = ?", a: 36 }, { q: "6 × 7 = ?", a: 42 }, { q: "7 × 6 = ?", a: 42 },
+        { q: "6 × 8 = ?", a: 48 }, { q: "8 × 6 = ?", a: 48 }, { q: "6 × 9 = ?", a: 54 },
+        { q: "9 × 6 = ?", a: 54 }, { q: "6 × 10 = ?", a: 60 }, { q: "10 × 6 = ?", a: 60 },
+        { q: "7 × 7 = ?", a: 49 }, { q: "7 × 8 = ?", a: 56 }, { q: "8 × 7 = ?", a: 56 },
+        { q: "7 × 9 = ?", a: 63 }, { q: "9 × 7 = ?", a: 63 }, { q: "7 × 10 = ?", a: 70 },
+        { q: "10 × 7 = ?", a: 70 }, { q: "8 × 8 = ?", a: 64 }, { q: "8 × 9 = ?", a: 72 },
+        { q: "9 × 8 = ?", a: 72 }, { q: "8 × 10 = ?", a: 80 }, { q: "10 × 8 = ?", a: 80 },
+        { q: "9 × 9 = ?", a: 81 }, { q: "9 × 10 = ?", a: 90 }, { q: "10 × 9 = ?", a: 90 },
+        { q: "10 × 10 = ?", a: 100 }
+      ]
+    },
+    hard: {
+      addition: [
+        { q: "25 + 37 = ?", a: 62 }, { q: "48 + 29 = ?", a: 77 }, { q: "56 + 34 = ?", a: 90 },
+        { q: "67 + 23 = ?", a: 90 }, { q: "39 + 41 = ?", a: 80 }, { q: "52 + 18 = ?", a: 70 },
+        { q: "44 + 26 = ?", a: 70 }, { q: "31 + 49 = ?", a: 80 }, { q: "58 + 12 = ?", a: 70 },
+        { q: "27 + 53 = ?", a: 80 }
+      ],
+      subtraction: [
+        { q: "45 - 28 = ?", a: 17 }, { q: "67 - 39 = ?", a: 28 }, { q: "89 - 56 = ?", a: 33 },
+        { q: "74 - 47 = ?", a: 27 }, { q: "92 - 68 = ?", a: 24 }, { q: "58 - 29 = ?", a: 29 },
+        { q: "76 - 48 = ?", a: 28 }, { q: "83 - 55 = ?", a: 28 }, { q: "61 - 34 = ?", a: 27 },
+        { q: "95 - 67 = ?", a: 28 }
+      ],
+      multiplication: [
+        { q: "11 × 2 = ?", a: 22 }, { q: "2 × 11 = ?", a: 22 }, { q: "12 × 2 = ?", a: 24 },
+        { q: "2 × 12 = ?", a: 24 }, { q: "11 × 3 = ?", a: 33 }, { q: "3 × 11 = ?", a: 33 },
+        { q: "12 × 3 = ?", a: 36 }, { q: "3 × 12 = ?", a: 36 }, { q: "11 × 4 = ?", a: 44 },
+        { q: "4 × 11 = ?", a: 44 }, { q: "12 × 4 = ?", a: 48 }, { q: "4 × 12 = ?", a: 48 },
+        { q: "11 × 5 = ?", a: 55 }, { q: "5 × 11 = ?", a: 55 }, { q: "12 × 5 = ?", a: 60 },
+        { q: "5 × 12 = ?", a: 60 }, { q: "11 × 6 = ?", a: 66 }, { q: "6 × 11 = ?", a: 66 },
+        { q: "12 × 6 = ?", a: 72 }, { q: "6 × 12 = ?", a: 72 }, { q: "11 × 7 = ?", a: 77 },
+        { q: "7 × 11 = ?", a: 77 }, { q: "12 × 7 = ?", a: 84 }, { q: "7 × 12 = ?", a: 84 },
+        { q: "11 × 8 = ?", a: 88 }, { q: "8 × 11 = ?", a: 88 }, { q: "12 × 8 = ?", a: 96 },
+        { q: "8 × 12 = ?", a: 96 }, { q: "11 × 9 = ?", a: 99 }, { q: "9 × 11 = ?", a: 99 },
+        { q: "12 × 9 = ?", a: 108 }, { q: "9 × 12 = ?", a: 108 }, { q: "11 × 10 = ?", a: 110 },
+        { q: "10 × 11 = ?", a: 110 }, { q: "12 × 10 = ?", a: 120 }, { q: "10 × 12 = ?", a: 120 },
+        { q: "11 × 11 = ?", a: 121 }, { q: "12 × 11 = ?", a: 132 }, { q: "11 × 12 = ?", a: 132 },
+        { q: "12 × 12 = ?", a: 144 }
+      ],
+      division: [
+        { q: "10 ÷ 2 = ?", a: 5 }, { q: "12 ÷ 2 = ?", a: 6 }, { q: "14 ÷ 2 = ?", a: 7 },
+        { q: "16 ÷ 2 = ?", a: 8 }, { q: "18 ÷ 2 = ?", a: 9 }, { q: "20 ÷ 2 = ?", a: 10 },
+        { q: "15 ÷ 3 = ?", a: 5 }, { q: "18 ÷ 3 = ?", a: 6 }, { q: "21 ÷ 3 = ?", a: 7 },
+        { q: "24 ÷ 3 = ?", a: 8 }, { q: "27 ÷ 3 = ?", a: 9 }, { q: "30 ÷ 3 = ?", a: 10 },
+        { q: "20 ÷ 4 = ?", a: 5 }, { q: "24 ÷ 4 = ?", a: 6 }, { q: "28 ÷ 4 = ?", a: 7 },
+        { q: "32 ÷ 4 = ?", a: 8 }, { q: "36 ÷ 4 = ?", a: 9 }, { q: "40 ÷ 4 = ?", a: 10 },
+        { q: "25 ÷ 5 = ?", a: 5 }, { q: "30 ÷ 5 = ?", a: 6 }, { q: "35 ÷ 5 = ?", a: 7 },
+        { q: "40 ÷ 5 = ?", a: 8 }, { q: "45 ÷ 5 = ?", a: 9 }, { q: "50 ÷ 5 = ?", a: 10 }
+      ],
+      wordProblems: [
+        { q: "Shikha has 12 candies. She gives 5 to her friend. How many left?", a: 7 },
+        { q: "There are 8 birds on a tree. 3 fly away. How many left?", a: 5 },
+        { q: "Mom bought 10 apples. We ate 4. How many left?", a: 6 },
+        { q: "Dad has 15 books. He gives 7 to the library. How many left?", a: 8 },
+        { q: "Shikha drew 9 pictures. She colored 6. How many not colored?", a: 3 }
+      ]
+    }
   },
   animals: [
-    { q: "What sound does a dog make?", a: "woof", hints: ["It says woof woof!", "Dogs say woof!"] },
-    { q: "What do cows give us?", a: "milk", hints: ["White drink from a farm animal", "Cows give us milk!"] },
-    { q: "Where does a fish live?", a: "water", hints: ["Something wet!", "Fish swim in water!"] },
-    { q: "What is a baby cat called?", a: "kitten", hints: ["It starts with K!", "A baby cat is a kitten!"] },
-    { q: "How many legs does a spider have?", a: "8", hints: ["Count them: 1, 2, 3... 8!", "Spiders have 8 legs!"] },
-    { q: "What animal says 'meow'?", a: "cat", hints: ["It's soft and furry!", "Cats say meow!"] },
-    { q: "What do rabbits love to eat?", a: "carrot", hints: ["Orange and crunchy!", "Bugs Bunny loves carrots!"] },
-    { q: "Where do penguins live?", a: "cold places", hints: ["Very cold, icy places", "Antarctica!"] },
-    { q: "What animal has a long trunk?", a: "elephant", hints: ["It's the biggest land animal!", "Elephants have trunks!"] },
-    { q: "What do butterflies come from?", a: "caterpillar", hints: ["They wiggle and crawl first!", "Caterpillars become butterflies!"] },
-    { q: "How many legs does a dog have?", a: "4", hints: ["Count: front two, back two!", "Dogs have 4 legs!"] },
-    { q: "What animal builds dams?", a: "beaver", hints: ["They love trees!", "Beavers build dams!"] },
-    { q: "What is a baby cow called?", a: "calf", hints: ["It starts with C!", "A baby cow is a calf!"] },
-    { q: "Where does a turtle hide?", a: "shell", hints: ["It carries its home!", "Turtles go inside their shell!"] },
-    { q: "What animal hops?", a: "frog", hints: ["They sit on lily pads!", "Frogs hop and jump!"] },
-    { q: "What do bees make?", a: "honey", hints: ["It's sweet and yellow!", "Bees make honey!"] },
-    { q: "What animal has stripes?", a: "zebra", hints: ["Black and white!", "Zebras have stripes!"] },
-    { q: "How many legs does a butterfly have?", a: "6", hints: ["Count them!", "Butterflies have 6 legs!"] },
-    { q: "What animal sleeps upside down?", a: "bat", hints: ["It's not a bird!", "Bats sleep hanging!"] },
-    { q: "What do snakes use to move?", a: "slither", hints: ["They slide!", "Snakes slither!"] }
+    { q: "What sound does a dog make?", a: "woof", hints: ["It says woof woof!", "Dogs say woof!"], difficulty: "easy" },
+    { q: "What do cows give us?", a: "milk", hints: ["White drink from a farm animal", "Cows give us milk!"], difficulty: "easy" },
+    { q: "Where does a fish live?", a: "water", hints: ["Something wet!", "Fish swim in water!"], difficulty: "easy" },
+    { q: "What is a baby cat called?", a: "kitten", hints: ["It starts with K!", "A baby cat is a kitten!"], difficulty: "easy" },
+    { q: "How many legs does a spider have?", a: "8", hints: ["Count them: 1, 2, 3... 8!", "Spiders have 8 legs!"], difficulty: "easy" },
+    { q: "What animal says 'meow'?", a: "cat", hints: ["It's soft and furry!", "Cats say meow!"], difficulty: "easy" },
+    { q: "What do rabbits love to eat?", a: "carrot", hints: ["Orange and crunchy!", "Bugs Bunny loves carrots!"], difficulty: "easy" },
+    { q: "Where do penguins live?", a: "cold places", hints: ["Very cold, icy places", "Antarctica!"], difficulty: "easy" },
+    { q: "What animal has a long trunk?", a: "elephant", hints: ["It's the biggest land animal!", "Elephants have trunks!"], difficulty: "easy" },
+    { q: "What do butterflies come from?", a: "caterpillar", hints: ["They wiggle and crawl first!", "Caterpillars become butterflies!"], difficulty: "easy" },
+    { q: "How many legs does a dog have?", a: "4", hints: ["Count: front two, back two!", "Dogs have 4 legs!"], difficulty: "easy" },
+    { q: "What animal builds dams?", a: "beaver", hints: ["They love trees!", "Beavers build dams!"], difficulty: "easy" },
+    { q: "What is a baby cow called?", a: "calf", hints: ["It starts with C!", "A baby cow is a calf!"], difficulty: "easy" },
+    { q: "Where does a turtle hide?", a: "shell", hints: ["It carries its home!", "Turtles go inside their shell!"], difficulty: "easy" },
+    { q: "What animal hops?", a: "frog", hints: ["They sit on lily pads!", "Frogs hop and jump!"], difficulty: "easy" },
+    { q: "What do bees make?", a: "honey", hints: ["It's sweet and yellow!", "Bees make honey!"], difficulty: "easy" },
+    { q: "What animal has stripes?", a: "zebra", hints: ["Black and white!", "Zebras have stripes!"], difficulty: "easy" },
+    { q: "How many legs does a butterfly have?", a: "6", hints: ["Count them!", "Butterflies have 6 legs!"], difficulty: "easy" },
+    { q: "What animal sleeps upside down?", a: "bat", hints: ["It's not a bird!", "Bats sleep hanging!"], difficulty: "easy" },
+    { q: "What do snakes use to move?", a: "slither", hints: ["They slide!", "Snakes slither!"], difficulty: "easy" },
+    { q: "What animal has a long neck?", a: "giraffe", hints: ["Tallest animal!", "Giraffes have long necks!"], difficulty: "medium" },
+    { q: "What do kangaroos carry babies in?", a: "pouch", hints: ["Like a pocket!", "Kangaroo pouch!"], difficulty: "medium" },
+    { q: "What animal changes color?", a: "chameleon", hints: ["Like a lizard!", "Chameleons change color!"], difficulty: "medium" },
+    { q: "What animal has horns?", a: "rhino", hints: ["Big and tough!", "Rhinos have horns!"], difficulty: "medium" },
+    { q: "What do dolphins do?", a: "swim", hints: ["Smart sea animal!", "Dolphins swim and jump!"], difficulty: "medium" },
+    { q: "What animal has black and white fur?", a: "panda", hints: ["Eats bamboo!", "Pandas are cute!"], difficulty: "hard" },
+    { q: "What animal lives in the Arctic?", a: "polar bear", hints: ["White bear!", "Polar bears live in cold!"], difficulty: "hard" },
+    { q: "What animal has a pouch?", a: "kangaroo", hints: ["Hops high!", "Kangaroos have pouches!"], difficulty: "hard" },
+    { q: "What animal is the king of the jungle?", a: "lion", hints: ["Roars loud!", "Lions are kings!"], difficulty: "hard" },
+    { q: "What animal has spots?", a: "cheetah", hints: ["Fast runner!", "Cheetahs have spots!"], difficulty: "hard" }
   ],
   birds: [
     { q: "What bird says 'tweet tweet'?", a: "sparrow", hints: ["Small brown bird", "A little singing bird!"] },
@@ -230,51 +334,38 @@ function checkStreak(progress) {
 
 // ============ QUESTION GENERATION ============
 
-function generateQuestions() {
-  const mathQ = [];
+function generateQuestions(settings = {}) {
+  const { difficulty = 'easy', selectedTopics = ['math', 'animals', 'birds', 'space', 'science', 'reading', 'geography'], questionCount = 10 } = settings;
   
-  // 2 addition (easy, sums under 10)
-  const additions = shuffle(QUESTIONS.math.addition.filter(q => q.a <= 10)).slice(0, 2);
-  mathQ.push(...additions.map(q => ({ ...q, type: 'addition' })));
+  const questions = [];
   
-  // 1 subtraction (easy, results under 10)
-  const subtractions = shuffle(QUESTIONS.math.subtraction.filter(q => q.a <= 10 && q.a >= 1)).slice(0, 1);
-  mathQ.push(...subtractions.map(q => ({ ...q, type: 'subtraction' })));
+  // Math questions
+  if (selectedTopics.includes('math')) {
+    const mathDifficulty = QUESTIONS.math[difficulty] || QUESTIONS.math.easy;
+    const mathTypes = Object.keys(mathDifficulty);
+    const numMathPerType = Math.max(1, Math.floor((questionCount * 0.4) / mathTypes.length)); // 40% math
+    
+    for (const type of mathTypes) {
+      const typeQuestions = shuffle(mathDifficulty[type]).slice(0, numMathPerType);
+      questions.push(...typeQuestions.map(q => ({ ...q, topic: 'math', type })));
+    }
+  }
   
-  // 1 multiplication (2, 3, 4, 5 only)
-  const multiplications = shuffle(QUESTIONS.math.multiplication.filter(q => q.a <= 10)).slice(0, 1);
-  mathQ.push(...multiplications.map(q => ({ ...q, type: 'multiplication' })));
+  // Other topics
+  const otherTopics = selectedTopics.filter(t => t !== 'math');
+  const numPerTopic = Math.max(1, Math.floor((questionCount * 0.6) / otherTopics.length)); // 60% other
   
-  // Animals: 1 question
-  const animals = shuffle(QUESTIONS.animals).slice(0, 1);
+  for (const topic of otherTopics) {
+    if (QUESTIONS[topic]) {
+      const topicQuestions = QUESTIONS[topic].filter(q => q.difficulty === difficulty);
+      if (topicQuestions.length > 0) {
+        const selected = shuffle(topicQuestions).slice(0, numPerTopic);
+        questions.push(...selected.map(q => ({ ...q, topic })));
+      }
+    }
+  }
   
-  // Birds: 1 question
-  const birds = shuffle(QUESTIONS.birds).slice(0, 1);
-  
-  // Space: 1 question
-  const space = shuffle(QUESTIONS.space).slice(0, 1);
-  
-  // Science: 1 question
-  const science = shuffle(QUESTIONS.science).slice(0, 1);
-  
-  // Reading: 1 question
-  const reading = shuffle(QUESTIONS.reading).slice(0, 1);
-  
-  // Geography: 1 question
-  const geography = shuffle(QUESTIONS.geography).slice(0, 1);
-  
-  // Total: 4 math + 6 other = 10 questions
-  const allQuestions = [
-    ...mathQ.map(q => ({ ...q, topic: 'math' })),
-    ...animals.map(q => ({ ...q, topic: 'animals' })),
-    ...birds.map(q => ({ ...q, topic: 'birds' })),
-    ...space.map(q => ({ ...q, topic: 'space' })),
-    ...science.map(q => ({ ...q, topic: 'science' })),
-    ...reading.map(q => ({ ...q, topic: 'reading' })),
-    ...geography.map(q => ({ ...q, topic: 'geography' }))
-  ];
-  
-  return shuffle(allQuestions);
+  return shuffle(questions).slice(0, questionCount);
 }
 
 // ============ QUIZ LOGIC ============
