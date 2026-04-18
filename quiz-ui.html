@@ -366,6 +366,37 @@
       color: #667eea;
     }
     
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      font-weight: normal;
+      cursor: pointer;
+      margin-bottom: 0;
+    }
+    
+    .checkbox-label input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-right: 10px;
+      cursor: pointer;
+    }
+    
+    .timer-display {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 20px;
+      background: #fff3cd;
+      color: #856404;
+      font-weight: bold;
+      font-size: 18px;
+      margin-bottom: 15px;
+    }
+    
+    .timer-display.warning {
+      background: #f8d7da;
+      color: #721c24;
+    }
+    
     .topics-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -516,6 +547,7 @@
       <div id="quiz-section" style="display: none;">
         <div class="question-card">
           <div class="question-number" id="question-number">Question 1 of 10</div>
+          <div class="timer-display" id="timer-display" style="display: none;">⏱️ 30s</div>
           <div class="topic-badge" id="topic-badge">🔢 Math</div>
           <div class="question-text" id="question-text">Loading...</div>
           
@@ -581,6 +613,63 @@
     function getLevelTitle(level) {
       const titles = ['', 'Beginner', 'Star Learner', 'Super Star', 'Quiz Champion', 'Knowledge Master', 'Brain Builder', 'Smarty Pants', 'Genius', 'Expert', 'Legend'];
       return titles[level] || `Level ${level}`;
+    }
+
+    // ============ OLLAMA INTEGRATION ============
+    let ollamaAvailable = null; // null = not checked, true = available, false = unavailable
+
+    async function checkOllamaStatus() {
+      if (ollamaAvailable !== null) return ollamaAvailable;
+      try {
+        const response = await fetch('/api/ollama-status');
+        const data = await response.json();
+        ollamaAvailable = data.ollamaAvailable;
+        console.log(`🤖 Ollama status: ${ollamaAvailable ? '✅ Available' : '❌ Unavailable'}`);
+        return ollamaAvailable;
+      } catch (error) {
+        console.warn('⚠️ Could not check Ollama status:', error);
+        ollamaAvailable = false;
+        return false;
+      }
+    }
+
+    async function generateQuestionsFromOllama(settings = currentSettings) {
+      const { difficulty = 'easy', selectedTopics = ['math', 'animals', 'birds', 'space', 'science', 'reading', 'geography'], questionCount = 10 } = settings;
+      const topics = selectedTopics.length ? selectedTopics : ['math', 'animals', 'birds', 'space', 'science', 'reading', 'geography'];
+      
+      const available = await checkOllamaStatus();
+      if (!available) {
+        console.log('📚 Ollama unavailable, using hardcoded questions');
+        return null;
+      }
+
+      const allQuestions = [];
+      const questionsPerTopic = Math.max(1, Math.floor(questionCount / topics.length));
+
+      try {
+        for (const topic of topics) {
+          console.log(`🤖 Fetching ${questionsPerTopic} questions for ${topic} from Ollama...`);
+          const response = await fetch(`/api/generate-questions?topic=${topic}&difficulty=${difficulty}&count=${questionsPerTopic}`);
+          const data = await response.json();
+          
+          if (data.success && data.questions && Array.isArray(data.questions) && data.questions.length > 0) {
+            allQuestions.push(...data.questions);
+            console.log(`✅ Got ${data.questions.length} questions for ${topic}`);
+          } else {
+            console.warn(`⚠️ Failed to get questions for ${topic}, will use fallback`);
+            return null; // Trigger fallback if any topic fails
+          }
+        }
+
+        if (allQuestions.length >= questionCount * 0.7) { // At least 70% success
+          console.log(`✅ Generated ${allQuestions.length} questions via Ollama`);
+          return shuffle(allQuestions).slice(0, questionCount);
+        }
+      } catch (error) {
+        console.error('❌ Error fetching from Ollama:', error);
+      }
+
+      return null; // Return null to trigger fallback
     }
     
     // ============ QUESTION GENERATION ============
@@ -822,7 +911,7 @@
     // ============ QUESTION LOADING ============
     async function loadQuestions() {
       try {
-        // Load question bank from server
+        // Load question bank from server (for fallback)
         if (Object.keys(QUESTION_BANK).length === 0) {
           const response = await fetch('/questions.json');
           if (response.ok) {
@@ -830,12 +919,24 @@
           }
         }
         
-        // Generate questions using the loaded question bank
+        // Try Ollama first
+        console.log('📚 Attempting to load questions from Ollama...');
+        const ollamaQuestions = await generateQuestionsFromOllama(currentSettings);
+        if (ollamaQuestions && ollamaQuestions.length > 0) {
+          console.log(`✅ Successfully loaded ${ollamaQuestions.length} questions from Ollama`);
+          // Mark questions with source for debugging
+          ollamaQuestions.forEach(q => q._source = 'ollama');
+          return ollamaQuestions;
+        }
+        
+        // Fallback to hardcoded questions
+        console.log('📚 Falling back to hardcoded questions...');
         const questions = generateDailyQuestions(currentSettings);
+        questions.forEach(q => q._source = 'hardcoded');
         return questions;
       } catch (error) {
         console.error('Error loading questions:', error);
-        // Fallback: Return empty array and user will see error
+        // Final fallback: Return empty array and user will see error
         return [];
       }
     }

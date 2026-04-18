@@ -21,6 +21,107 @@ const MIME_TYPES = {
   '.jpg': 'image/jpeg'
 };
 
+// ============ OLLAMA INTEGRATION ============
+
+const OLLAMA_API_URL = 'http://localhost:11434/api/generate';
+const OLLAMA_MODEL = 'llama3'; // Available models: llama3, mistral, neural-chat, etc.
+
+/**
+ * Call Ollama to generate quiz questions
+ * Returns an array of question objects
+ */
+async function generateQuestionsWithOllama(topic, difficulty = 'easy', count = 2) {
+  try {
+    const prompt = `Generate exactly ${count} quiz questions for elementary school children (ages 6-8) about ${topic} at ${difficulty} difficulty level.
+
+Format your response as a valid JSON array with NO extra text before or after. Use this exact structure:
+[
+  {
+    "q": "Question here?",
+    "a": "short answer",
+    "hints": ["hint 1", "hint 2"],
+    "topic": "${topic}",
+    "difficulty": "${difficulty}"
+  }
+]
+
+Requirements:
+- Each question must be suitable for 6-8 year olds
+- Answers should be 1-3 words maximum
+- Include 2 helpful hints for each question
+- Use simple, friendly language with emojis if appropriate
+- For math: use easy numbers (results under 20)
+- Ensure questions are engaging and age-appropriate
+
+Generate ONLY the JSON array, nothing else.`;
+
+    const response = await callOllama(prompt);
+    
+    // Extract JSON from response
+    const jsonMatch = response.match(/\[[\s\S]*\]/);
+    if (!jsonMatch) {
+      console.warn(`Ollama response doesn't contain valid JSON for topic: ${topic}`);
+      return [];
+    }
+
+    const questions = JSON.parse(jsonMatch[0]);
+    return Array.isArray(questions) ? questions : [];
+  } catch (error) {
+    console.error(`Error generating questions with Ollama for topic "${topic}":`, error.message);
+    return [];
+  }
+}
+
+/**
+ * Generic Ollama API call helper
+ */
+function callOllama(prompt) {
+  return new Promise((resolve, reject) => {
+    const postData = JSON.stringify({
+      model: OLLAMA_MODEL,
+      prompt: prompt,
+      stream: false
+    });
+
+    const options = {
+      hostname: 'localhost',
+      port: 11434,
+      path: '/api/generate',
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Content-Length': Buffer.byteLength(postData)
+      },
+      timeout: 30000 // 30 second timeout
+    };
+
+    const req = http.request(options, (res) => {
+      let data = '';
+      res.on('data', (chunk) => { data += chunk; });
+      res.on('end', () => {
+        try {
+          const parsed = JSON.parse(data);
+          resolve(parsed.response || '');
+        } catch {
+          reject(new Error('Invalid JSON from Ollama'));
+        }
+      });
+    });
+
+    req.on('error', (error) => {
+      reject(new Error(`Ollama request failed: ${error.message}`));
+    });
+
+    req.on('timeout', () => {
+      req.destroy();
+      reject(new Error('Ollama request timeout'));
+    });
+
+    req.write(postData);
+    req.end();
+  });
+}
+
 // ============ QUESTION BANK ============
 
 const QUESTIONS = {
@@ -551,6 +652,65 @@ const server = http.createServer(async (req, res) => {
       fs.writeFileSync(QUESTIONS_FILE, JSON.stringify(body, null, 2));
       res.writeHead(200, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify({ success: true }));
+      return;
+    }
+
+    // GET /api/generate-questions - Generate questions using Ollama
+    if (req.method === 'GET' && pathname === '/api/generate-questions') {
+      try {
+        const url = new URL(req.url, `http://${req.headers.host}`);
+        const topic = url.searchParams.get('topic') || 'math';
+        const difficulty = url.searchParams.get('difficulty') || 'easy';
+        const count = parseInt(url.searchParams.get('count') || '2');
+
+        console.log(`🤖 Generating questions via Ollama for topic: ${topic}, difficulty: ${difficulty}`);
+        
+        const ollamaQuestions = await generateQuestionsWithOllama(topic, difficulty, count);
+        
+        if (ollamaQuestions.length === 0) {
+          console.warn(`⚠️  Ollama generation failed for ${topic}, returning empty array`);
+        } else {
+          console.log(`✅ Generated ${ollamaQuestions.length} questions via Ollama`);
+        }
+
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({
+          success: true,
+          source: ollamaQuestions.length > 0 ? 'ollama' : 'failed',
+          questions: ollamaQuestions,
+          generatedAt: new Date().toISOString()
+        }));
+      } catch (error) {
+        console.error('Error in /api/generate-questions:', error);
+        res.writeHead(500, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ 
+          success: false, 
+          error: error.message,
+          message: 'Failed to generate questions. Make sure Ollama is running on port 11434.'
+        }));
+      }
+      return;
+    }
+
+    // GET /api/ollama-status - Check if Ollama is running
+    if (req.method === 'GET' && pathname === '/api/ollama-status') {
+      try {
+        const response = await callOllama('test');
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ 
+          ollamaAvailable: true, 
+          model: OLLAMA_MODEL,
+          message: 'Ollama is running and responding'
+        }));
+      } catch (error) {
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ 
+          ollamaAvailable: false,
+          model: OLLAMA_MODEL,
+          error: error.message,
+          message: 'Ollama is not available. Make sure it\'s running on port 11434'
+        }));
+      }
       return;
     }
     
