@@ -644,7 +644,9 @@
       }
 
       const allQuestions = [];
-      const questionsPerTopic = Math.max(1, Math.floor(questionCount / topics.length));
+      
+      // Request 2 questions per topic to get enough total (2 × 7 topics = 14, then slice to questionCount)
+      const questionsPerTopic = 2;
 
       try {
         for (const topic of topics) {
@@ -662,7 +664,7 @@
         }
 
         if (allQuestions.length >= questionCount * 0.7) { // At least 70% success
-          console.log(`✅ Generated ${allQuestions.length} questions via Ollama`);
+          console.log(`✅ Generated ${allQuestions.length} questions via Ollama, returning ${questionCount}`);
           return shuffle(allQuestions).slice(0, questionCount);
         }
       } catch (error) {

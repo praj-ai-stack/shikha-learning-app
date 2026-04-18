@@ -32,9 +32,81 @@ const OLLAMA_MODEL = 'llama3'; // Available models: llama3, mistral, neural-chat
  */
 async function generateQuestionsWithOllama(topic, difficulty = 'easy', count = 2) {
   try {
-    const prompt = `Generate exactly ${count} quiz questions for elementary school children (ages 6-8) about ${topic} at ${difficulty} difficulty level.
+    let prompt;
 
-Format your response as a valid JSON array with NO extra text before or after. Use this exact structure:
+    // Specialized prompts for different topics
+    if (topic === 'math') {
+      prompt = `Generate exactly ${count} 2nd grade math word problems for a 7-8 year old child.
+
+REQUIRED FORMAT - Word problems that combine multiplication with addition or subtraction:
+- Format: "[Subject] has [number of groups]. Each [group] has [number of items]. [Subject] [adds/removes] [number of items]. How many [items] are left/total?"
+- Examples:
+  * "Mia has 4 baskets. Each basket has 6 oranges. She eats 5 oranges. How many oranges are left?"
+  * "There are 3 boxes with 7 crayons in each. 4 crayons are broken. How many good crayons are left?"
+  * "Ali has 5 bags with 4 apples each. He gives away 8 apples. How many apples does he have left?"
+
+NUMBERS TO USE:
+- Multiplication factors: 2-9 (e.g., 3 × 4, 5 × 6, 7 × 3)
+- Results of multiplication should be 10-45
+- Subtraction/addition should be 5-15 from that result
+- Keep answers under 50
+
+Format as JSON array with NO extra text:
+[
+  {
+    "q": "Word problem question here?",
+    "a": "numerical answer",
+    "hints": ["hint 1", "hint 2"],
+    "topic": "math",
+    "difficulty": "medium"
+  }
+]
+
+Requirements:
+- MUST follow the pattern: (groups × items) ± some = answer
+- Use real-world scenarios (baskets, boxes, bags, toys, candies, etc.)
+- Keep numbers small enough for 2nd graders
+- Answers must be ONE number only (e.g., "19", "21", "17")
+- Hints should guide toward recognizing multiplication first, then the second operation
+- No division problems
+- No fractions
+- Make it relatable and fun for young kids
+
+Generate ONLY the JSON array with word problems, nothing else.`;
+    } else if (topic === 'reading') {
+      prompt = `Generate exactly ${count} fun reading and literacy questions for 2nd grade (7-8 year olds).
+
+TYPES OF QUESTIONS (mix these):
+1. Rhyming words: "Which word rhymes with CAT?" with options like BAT, DOG, SUN, CAR
+2. Word opposites: "Which word means OPPOSITE of BIG?" with options like SMALL, TALL, HOT, FAST
+3. Missing letter: "WHAT LETTER IS MISSING: R_BBIT?" with options A, O, I, E
+4. Word sorting: "Which word starts with 'TH'?" with options THAT, APPLE, HAPPY, DOG
+5. Sight words: "Which word is read as 'see'?" with options SEE, SAY, SET, SIT
+
+Format as JSON array with NO extra text:
+[
+  {
+    "q": "Question here?",
+    "a": "answer",
+    "hints": ["hint 1", "hint 2"],
+    "topic": "reading",
+    "difficulty": "easy"
+  }
+]
+
+Requirements:
+- NO story comprehension (no story context provided to kids)
+- Focus on phonics, rhymes, simple word skills
+- Use words kids know and see daily
+- Keep it fun and game-like
+- Answers should be single words or single letters
+- Make it engaging with emojis
+
+Generate ONLY the JSON array, nothing else.`;
+    } else {
+      prompt = `Generate exactly ${count} fun and engaging quiz questions for elementary school children about ${topic} at ${difficulty} difficulty level.
+
+Format your response as a valid JSON array with NO extra text before or after:
 [
   {
     "q": "Question here?",
@@ -46,14 +118,15 @@ Format your response as a valid JSON array with NO extra text before or after. U
 ]
 
 Requirements:
-- Each question must be suitable for 6-8 year olds
+- Each question should be interesting and fun
 - Answers should be 1-3 words maximum
 - Include 2 helpful hints for each question
-- Use simple, friendly language with emojis if appropriate
-- For math: use easy numbers (results under 20)
-- Ensure questions are engaging and age-appropriate
+- Use simple, friendly language with emojis
+- Ensure questions are age-appropriate for 7-8 year olds
+- Mix easy and medium difficulty within this set
 
 Generate ONLY the JSON array, nothing else.`;
+    }
 
     const response = await callOllama(prompt);
     
